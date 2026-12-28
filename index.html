@@ -4,295 +4,636 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Event 7 — Slides</title>
+  <title>Event 7 — Présentation complète (27 slides)</title>
   <style>
     @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400; font-display: swap; src: url('fonts/plus-jakarta-sans-400-normal.ttf') format('truetype'); }
     @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 500; font-display: swap; src: url('fonts/plus-jakarta-sans-500-normal.ttf') format('truetype'); }
     @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 600; font-display: swap; src: url('fonts/plus-jakarta-sans-600-normal.ttf') format('truetype'); }
     @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 700; font-display: swap; src: url('fonts/plus-jakarta-sans-700-normal.ttf') format('truetype'); }
-    @font-face { font-family: 'JetBrains Mono'; font-weight: 500; font-display: swap; src: url('fonts/jetbrains-mono-500-normal.ttf') format('truetype'); }
-    @font-face { font-family: 'JetBrains Mono'; font-weight: 600; font-display: swap; src: url('fonts/jetbrains-mono-600-normal.ttf') format('truetype'); }
 
     :root {
-      --bg: #0B0B0D;
-      --surface: #141418;
-      --surface-hover: #19191E;
-      --accent: #E5281C;
-      --accent-hover: #C92015;
-      --text: #FFFFFF;
-      --muted: rgba(255, 255, 255, 0.62);
-      --border: rgba(255, 255, 255, 0.10);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --radius: 16px;
+      --paper: #F5F4F1;
+      --paper-alt: #EAE8E2;
+      --white: #FFFFFF;
+      --ink: #161618;
+      --ink-2: #4B4A46;
+      --muted: #767570;
+      --rule: #DEDCD5;
+      --rule-strong: #C9C6BD;
+      --crimson: #C8231B;
+      --green: #1E7A46;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      background: var(--bg);
-      color: var(--text);
+      background: var(--paper);
+      color: var(--ink);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    body {
-      background-image: radial-gradient(circle at 92% 8%, rgba(229, 40, 28, 0.12), transparent 38%);
+    button, a {
+      font-family: inherit;
+      color: inherit;
+      text-decoration: none;
     }
 
-    .container {
-      max-width: 1320px;
+    /* Top Header Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 40px 24px 72px;
-    }
-
-    header {
+      padding: 14px 24px;
       display: flex;
-      flex-direction: column;
-      gap: 24px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 36px;
-    }
-
-    .title-row {
-      display: flex;
-      align-items: baseline;
+      align-items: center;
+      justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
     }
 
-    h1 {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .count {
-      font-family: var(--mono);
-      font-size: 14px;
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand span {
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--muted);
-      padding: 5px 12px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
     }
 
-    .dl-bar {
+    .pack-actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-family: var(--sans);
-      font-size: 14px;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 600;
-      text-decoration: none;
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      transition: background 160ms ease, border-color 160ms ease, transform 120ms ease;
+      border: 1px solid var(--rule-strong);
+      background: var(--white);
+      color: var(--ink);
       cursor: pointer;
       white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
     .btn:hover {
-      background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.28);
-      transform: translateY(-1px);
+      background: var(--paper);
+      border-color: var(--ink);
     }
 
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      padding: 12px 24px;
+    .btn:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
+    .btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
     }
 
-    .btn-meta {
-      font-family: var(--mono);
-      font-size: 12px;
+    .btn.primary:hover {
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .btn .sz {
       font-weight: 500;
-      opacity: 0.78;
+      opacity: 0.72;
+      font-size: 12px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
+    /* Main Layout */
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
       display: flex;
       flex-direction: column;
-      transition: border-color 180ms ease;
+      gap: 44px;
     }
 
-    .card:hover {
-      border-color: var(--border-strong);
+    /* Interactive Stage Section */
+    .stage-panel {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .thumb-btn {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #08080A;
-      border: none;
-      padding: 0;
-      overflow: hidden;
-      cursor: zoom-in;
+    .stage-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .stage-frame-wrap {
       position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0B0B0D;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
     }
 
-    .thumb-btn img {
+    .stage-frame-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 240ms ease;
+      cursor: zoom-in;
     }
 
-    .thumb-btn:hover img {
-      transform: scale(1.02);
+    .stage-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(20, 20, 22, 0.72);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.14s ease, transform 0.14s ease;
     }
 
-    .card-body {
-      padding: 16px 18px;
+    .stage-nav-btn:hover {
+      background: rgba(20, 20, 22, 0.94);
+    }
+
+    .stage-nav-btn.prev { left: 12px; }
+    .stage-nav-btn.next { right: 12px; }
+    .stage-nav-btn svg { width: 18px; height: 18px; }
+
+    .stage-aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 4px 2px;
+    }
+
+    .stage-meta-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
     }
 
-    .card-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
+    .stage-pos {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    .card-badge {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      line-height: 1.25;
-    }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .dl-btn {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink-2);
+      border: 1px solid var(--rule);
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .status-pill.designed {
+      background: rgba(200, 35, 27, 0.08);
+      color: #9A1B14;
+      border-color: rgba(200, 35, 27, 0.22);
+    }
+
+    .status-pill.designed::before {
+      background: var(--crimson);
+    }
+
+    .stage-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stage-heading h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .stage-ref {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .note-box {
+      flex: 1;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 175px;
+      overflow-y: auto;
+    }
+
+    .note-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .note-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+
+    .stage-dl-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stage-dl-row .btn {
+      flex: 1 1 auto;
+    }
+
+    .btn-ghost-icon {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      padding: 0;
+    }
+
+    /* Filmstrip */
+    .filmstrip-wrap {
+      border-top: 1px solid var(--rule);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filmstrip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rule-strong) transparent;
+    }
+
+    .film-item {
+      flex: 0 0 108px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+    }
+
+    .film-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      outline: 1px solid var(--rule);
+      background: #0B0B0D;
+      transition: outline-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .film-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .film-item.is-designed .film-thumb::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--crimson);
+    }
+
+    .film-item.active .film-thumb {
+      border-color: var(--ink);
+      outline-color: var(--ink);
+    }
+
+    .film-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .film-item.active .film-label {
+      color: var(--ink);
+    }
+
+    /* Full Deck Contact Sheet Grid */
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-head h2 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      background: var(--paper-alt);
+      border: 1px solid var(--rule);
       border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      height: 32px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-2);
       font-size: 13px;
       font-weight: 600;
-      text-decoration: none;
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.04);
-      transition: background 150ms ease, border-color 150ms ease;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 22px;
+    }
+
+    .slide-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slide-tile[hidden] {
+      display: none;
+    }
+
+    .tile-preview {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid var(--rule-strong);
+      background: #0B0B0D;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .tile-preview:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .tile-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tile-caption {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px;
+    }
+
+    .tile-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tile-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .dl-btn:hover {
-      background: rgba(255, 255, 255, 0.10);
-      border-color: rgba(255, 255, 255, 0.30);
+    .tile-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
-    .dl-btn.primary {
-      background: rgba(229, 40, 28, 0.14);
-      border-color: rgba(229, 40, 28, 0.50);
+    .tile-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rule-strong);
+      flex-shrink: 0;
+    }
+
+    .tile-dot.designed {
+      background: var(--crimson);
+    }
+
+    .tile-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--rule-strong);
+      background: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      flex-shrink: 0;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tile-dl:hover {
+      background: var(--ink);
+      border-color: var(--ink);
       color: #FFFFFF;
     }
 
-    .dl-btn.primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
+    .tile-dl svg {
+      width: 13px;
+      height: 13px;
     }
 
-    /* Lightbox */
-    .lb {
+    /* Fullscreen Lightbox */
+    .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(6, 6, 8, 0.96);
+      background: rgba(16, 16, 18, 0.94);
       display: none;
       flex-direction: column;
-      padding: 18px 20px 22px;
-      gap: 14px;
+      justify-content: space-between;
+      padding: 20px 24px;
+      color: #FFFFFF;
     }
 
-    .lb.open { display: flex; }
+    .lightbox.open {
+      display: flex;
+    }
 
     .lb-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 16px;
     }
 
-    .lb-cap {
+    .lb-meta {
       display: flex;
-      align-items: baseline;
-      gap: 12px;
-      min-width: 0;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .lb-badge {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .lb-title {
+    .lb-meta strong {
       font-size: 16px;
       font-weight: 600;
     }
 
-    .lb-actions {
+    .lb-meta span {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .lb-top-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .lb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .lb-btn.primary {
+      background: var(--crimson);
+      border-color: var(--crimson);
     }
 
     .lb-stage {
@@ -302,189 +643,325 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      margin: 14px 0;
     }
 
     .lb-stage img {
       max-width: 100%;
       max-height: 100%;
-      width: auto;
-      height: auto;
-      border-radius: 10px;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
-      border: 1px solid var(--border);
-      display: block;
+      border-radius: 6px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      object-fit: contain;
     }
 
-    .lb-nav {
+    .lb-arrow {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: rgba(20, 20, 24, 0.88);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(20, 20, 22, 0.72);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
       cursor: pointer;
     }
 
-    .lb-nav:hover { background: rgba(40, 40, 48, 0.96); }
-    .lb-prev { left: 10px; }
-    .lb-next { right: 10px; }
+    .lb-arrow.prev { left: 6px; }
+    .lb-arrow.next { right: 6px; }
+    .lb-arrow svg { width: 20px; height: 20px; }
 
-    .lb-close {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+    @media (max-width: 1020px) {
+      .stage-split { grid-template-columns: 1fr; }
+      .note-box { max-height: none; }
+      .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    .lb-close:hover { background: var(--surface-hover); }
-
-    @media (max-width: 820px) {
-      .container { padding: 24px 16px 56px; }
-      .grid { grid-template-columns: 1fr; gap: 18px; }
-      .dl-bar { display: grid; grid-template-columns: 1fr 1fr; }
-      .dl-bar .btn-primary, .dl-bar .btn:nth-child(2) { grid-column: 1 / -1; }
-      .btn { width: 100%; padding: 11px 14px; font-size: 13px; }
-      .btn-meta { display: none; }
-      .card-body { padding: 14px; }
-      .lb-nav { width: 38px; height: 38px; }
+    @media (max-width: 640px) {
+      .topbar { position: static; }
+      .topbar-inner { padding: 12px 16px; }
+      main { padding: 18px 16px 56px; gap: 32px; }
+      .stage-panel { padding: 14px; }
+      .deck-grid { grid-template-columns: 1fr; gap: 22px; }
+      .pack-actions { width: 100%; }
+      .pack-actions .btn { flex: 1 1 calc(50% - 4px); height: 36px; font-size: 12.5px; padding: 0 10px; }
+      .lb-arrow { width: 36px; height: 36px; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <div class="title-row">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
         <h1>Event 7</h1>
-        <span class="count">13 slides</span>
+        <span>27 slides dans l'ordre du live (13 créées, 14 conservées)</span>
       </div>
-      <div class="dl-bar">
-        <a class="btn btn-primary" href="downloads/event-7-png-4k.zip" download="event-7-png-4k.zip">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Tout télécharger (PNG 4K · ZIP)
-          <span class="btn-meta">21,0 Mo</span>
+      <div class="pack-actions">
+        <a class="btn primary" href="downloads/Event-7_13-nouvelles-slides-4K.zip" download="Event-7_13-nouvelles-slides-4K.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          13 nouvelles slides (.zip 4K) <span class="sz">(21,0 Mo)</span>
         </a>
-        <a class="btn" href="downloads/event-7-png-figma.zip" download="event-7-png-figma.zip">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          PNG Figma 2065×1162 (.zip)
-          <span class="btn-meta">10,7 Mo</span>
+        <a class="btn" href="downloads/Event-7_Deck-complet-27-slides.zip" download="Event-7_Deck-complet-27-slides.zip">
+          Deck complet 27 slides (.zip) <span class="sz">(31,3 Mo)</span>
         </a>
-        <a class="btn" href="downloads/event-7-slides.pdf" download="event-7-slides.pdf">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          PDF
-          <span class="btn-meta">14,7 Mo</span>
+        <a class="btn" href="downloads/Event-7_Complet_27-slides.pdf" download="Event-7_Complet_27-slides.pdf">
+          PDF <span class="sz">(19,9 Mo)</span>
         </a>
-        <a class="btn" href="downloads/event-7-slides.pptx" download="event-7-slides.pptx">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          PowerPoint
-          <span class="btn-meta">21,3 Mo</span>
+        <a class="btn" href="downloads/Event-7_Complet_27-slides.pptx" download="Event-7_Complet_27-slides.pptx">
+          PowerPoint <span class="sz">(21,1 Mo)</span>
         </a>
-      </div>
-    </header>
-
-    <section class="grid" id="grid"></section>
-  </main>
-
-  <div class="lb" id="lb" role="dialog" aria-modal="true">
-    <div class="lb-top">
-      <div class="lb-cap">
-        <span class="lb-badge" id="lbBadge"></span>
-        <span class="lb-title" id="lbTitle"></span>
-      </div>
-      <div class="lb-actions">
-        <a class="dl-btn" id="lbDlFigma" href="#" download>Figma</a>
-        <a class="dl-btn primary" id="lbDl4k" href="#" download>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Télécharger PNG 4K
-        </a>
-        <button class="lb-close" id="lbClose" type="button" aria-label="Fermer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
       </div>
     </div>
-    <div class="lb-stage">
-      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Précédente">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </header>
+
+  <main>
+    <section class="stage-panel" aria-label="Visionneuse de présentation">
+      <div class="stage-split">
+        <div class="stage-frame-wrap">
+          <img id="stageImg" src="thumbs/01_Slide-01_Ouverture-live.jpg" alt="Slide 01 — Ouverture du live" />
+          <button class="stage-nav-btn prev" id="stagePrev" type="button" aria-label="Slide précédente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="stage-nav-btn next" id="stageNext" type="button" aria-label="Slide suivante">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <div class="stage-aside">
+          <div>
+            <div class="stage-meta-top">
+              <span class="stage-pos" id="stagePos">Slide 01 sur 27</span>
+              <span class="status-pill" id="stageKind">Slide conservée</span>
+            </div>
+            <div class="stage-heading" style="margin-top: 14px;">
+              <h2 id="stageTitle">Ouverture du live</h2>
+              <span class="stage-ref" id="stageRef">Référence : Slide 1 — 2065 × 1162 (Origine)</span>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <span class="note-label">Notes de passage (script)</span>
+            <p class="note-text" id="stageNote">Salut à tous, bienvenue à vous. J&#x27;espère que vous êtes chaud, j&#x27;espère que vous êtes brûlant ! D&#x27;où vous nous regardez ? Qui a son téléphone à côté de lui ?</p>
+          </div>
+
+          <div class="stage-dl-row">
+            <a class="btn primary" id="stageDlHd" href="slides/01_Slide-01_Ouverture-live.png" download="01_Event7-Slide1_Origine.png">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="stageDlHdLabel">Télécharger PNG (0,6 Mo)</span>
+            </a>
+            <a class="btn" id="stageDlFigma" href="#" style="display: none;">Format Figma (2065×1162)</a>
+            <button class="btn btn-ghost-icon" id="stageZoom" type="button" aria-label="Afficher en plein écran" title="Plein écran">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filmstrip-wrap">
+        <div class="filmstrip" id="filmstrip" role="listbox" aria-label="Toutes les slides dans l'ordre"></div>
+      </div>
+    </section>
+
+    <section aria-label="Planche complète des slides">
+      <div class="sheet-head">
+        <h2>Toutes les slides dans l'ordre</h2>
+        <div class="filter-tabs" role="tablist" aria-label="Filtrer les slides">
+          <button class="tab-btn active" type="button" data-filter="all">Toutes (27)</button>
+          <button class="tab-btn" type="button" data-filter="designed">Créées pour Event 7 (13)</button>
+          <button class="tab-btn" type="button" data-filter="original">Conservées d'origine (14)</button>
+        </div>
+      </div>
+      <div class="deck-grid" id="deckGrid"></div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu plein écran">
+    <div class="lb-top">
+      <div class="lb-meta">
+        <strong id="lbTitle"></strong>
+        <span id="lbSub"></span>
+      </div>
+      <div class="lb-top-actions">
+        <a class="lb-btn primary" id="lbDl" href="#" download>Télécharger PNG</a>
+        <button class="lb-btn" id="lbClose" type="button">Fermer (Échap)</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbBackdrop">
+      <button class="lb-arrow prev" id="lbPrev" type="button" aria-label="Précédente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
-      <img id="lbImg" src="" alt="" />
-      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Suivante">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <img id="lbImg" alt="Slide en plein écran" />
+      <button class="lb-arrow next" id="lbNext" type="button" aria-label="Suivante">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
     </div>
   </div>
 
   <script>
-    const SLIDES = [{"badge": "Slide 5A", "title": "Parcours (2021–2023)", "thumb": "thumbs/01_slide-05a-parcours-2021-2023.jpg", "file4k": "slides-4k/01_slide-05a-parcours-2021-2023.png", "fileFigma": "slides-figma/01_slide-05a-parcours-2021-2023.png", "dlName4k": "Event7-Slide5A-4K.png", "dlNameFigma": "Event7-Slide5A-2065x1162.png", "size4k": "2,3 Mo", "sizeFigma": "1,0 Mo"}, {"badge": "Slide 5B", "title": "Parcours (2024–2026)", "thumb": "thumbs/02_slide-05b-parcours-2024-2026.jpg", "file4k": "slides-4k/02_slide-05b-parcours-2024-2026.png", "fileFigma": "slides-figma/02_slide-05b-parcours-2024-2026.png", "dlName4k": "Event7-Slide5B-4K.png", "dlNameFigma": "Event7-Slide5B-2065x1162.png", "size4k": "1,3 Mo", "sizeFigma": "0,7 Mo"}, {"badge": "Slide 7", "title": "Revue hebdo sur-mesure", "thumb": "thumbs/03_slide-07-revue-hebdo.jpg", "file4k": "slides-4k/03_slide-07-revue-hebdo.png", "fileFigma": "slides-figma/03_slide-07-revue-hebdo.png", "dlName4k": "Event7-Slide7-4K.png", "dlNameFigma": "Event7-Slide7-2065x1162.png", "size4k": "1,9 Mo", "sizeFigma": "0,9 Mo"}, {"badge": "Slide 8", "title": "Ton plan sur-mesure", "thumb": "thumbs/04_slide-08-plan-sur-mesure.jpg", "file4k": "slides-4k/04_slide-08-plan-sur-mesure.png", "fileFigma": "slides-figma/04_slide-08-plan-sur-mesure.png", "dlName4k": "Event7-Slide8-4K.png", "dlNameFigma": "Event7-Slide8-2065x1162.png", "size4k": "0,9 Mo", "sizeFigma": "0,5 Mo"}, {"badge": "Slide 9", "title": "Méthode express", "thumb": "thumbs/05_slide-09-methode-express.jpg", "file4k": "slides-4k/05_slide-09-methode-express.png", "fileFigma": "slides-figma/05_slide-09-methode-express.png", "dlName4k": "Event7-Slide9-4K.png", "dlNameFigma": "Event7-Slide9-2065x1162.png", "size4k": "1,1 Mo", "sizeFigma": "0,6 Mo"}, {"badge": "Slide 10", "title": "Mes propres indicateurs", "thumb": "thumbs/06_slide-10-indicateurs.jpg", "file4k": "slides-4k/06_slide-10-indicateurs.png", "fileFigma": "slides-figma/06_slide-10-indicateurs.png", "dlName4k": "Event7-Slide10-4K.png", "dlNameFigma": "Event7-Slide10-2065x1162.png", "size4k": "1,6 Mo", "sizeFigma": "0,8 Mo"}, {"badge": "Slide 11", "title": "Programme de live", "thumb": "thumbs/07_slide-11-programme-live.jpg", "file4k": "slides-4k/07_slide-11-programme-live.png", "fileFigma": "slides-figma/07_slide-11-programme-live.png", "dlName4k": "Event7-Slide11-4K.png", "dlNameFigma": "Event7-Slide11-2065x1162.png", "size4k": "1,4 Mo", "sizeFigma": "0,7 Mo"}, {"badge": "Slide 12", "title": "Mon WhatsApp perso", "thumb": "thumbs/08_slide-12-whatsapp-perso.jpg", "file4k": "slides-4k/08_slide-12-whatsapp-perso.png", "fileFigma": "slides-figma/08_slide-12-whatsapp-perso.png", "dlName4k": "Event7-Slide12-4K.png", "dlNameFigma": "Event7-Slide12-2065x1162.png", "size4k": "0,7 Mo", "sizeFigma": "0,5 Mo"}, {"badge": "Slide 14", "title": "Objectif", "thumb": "thumbs/09_slide-14-objectif.jpg", "file4k": "slides-4k/09_slide-14-objectif.png", "fileFigma": "slides-figma/09_slide-14-objectif.png", "dlName4k": "Event7-Slide14-4K.png", "dlNameFigma": "Event7-Slide14-2065x1162.png", "size4k": "1,5 Mo", "sizeFigma": "0,7 Mo"}, {"badge": "Slide 15", "title": "Témoignage · Antony", "thumb": "thumbs/10_slide-15-temoignage-antony.jpg", "file4k": "slides-4k/10_slide-15-temoignage-antony.png", "fileFigma": "slides-figma/10_slide-15-temoignage-antony.png", "dlName4k": "Event7-Slide15-4K.png", "dlNameFigma": "Event7-Slide15-2065x1162.png", "size4k": "2,1 Mo", "sizeFigma": "1,0 Mo"}, {"badge": "Slide 16", "title": "Témoignage · Romain", "thumb": "thumbs/11_slide-16-temoignage-romain.jpg", "file4k": "slides-4k/11_slide-16-temoignage-romain.png", "fileFigma": "slides-figma/11_slide-16-temoignage-romain.png", "dlName4k": "Event7-Slide16-4K.png", "dlNameFigma": "Event7-Slide16-2065x1162.png", "size4k": "2,7 Mo", "sizeFigma": "1,3 Mo"}, {"badge": "Slide 17", "title": "Témoignage · Priscilla", "thumb": "thumbs/12_slide-17-temoignage-priscilla.jpg", "file4k": "slides-4k/12_slide-17-temoignage-priscilla.png", "fileFigma": "slides-figma/12_slide-17-temoignage-priscilla.png", "dlName4k": "Event7-Slide17-4K.png", "dlNameFigma": "Event7-Slide17-2065x1162.png", "size4k": "2,8 Mo", "sizeFigma": "1,3 Mo"}, {"badge": "Slide 19", "title": "Tirage au sort", "thumb": "thumbs/13_slide-19-pret-tirage.jpg", "file4k": "slides-4k/13_slide-19-pret-tirage.png", "fileFigma": "slides-figma/13_slide-19-pret-tirage.png", "dlName4k": "Event7-Slide19-4K.png", "dlNameFigma": "Event7-Slide19-2065x1162.png", "size4k": "1,0 Mo", "sizeFigma": "0,6 Mo"}];
-    const DL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
-    const grid = document.getElementById('grid');
+    const SLIDES = [{"pos": 1, "posStr": "01", "figmaLabel": "Slide 1", "title": "Ouverture du live", "kind": "original", "note": "Salut à tous, bienvenue à vous. J'espère que vous êtes chaud, j'espère que vous êtes brûlant ! D'où vous nous regardez ? Qui a son téléphone à côté de lui ?", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/01_Slide-01_Ouverture-live.jpg", "fileHd": "slides/01_Slide-01_Ouverture-live.png", "dlNameHd": "01_Event7-Slide1_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 2, "posStr": "02", "figmaLabel": "Slide 2", "title": "Mentorat 50 000 €", "kind": "original", "note": "Objectif de ce soir : Tirer au sort le gagnant du mentorat à 50 000 € 90 jours pour venir apprendre à trader exactement comme je le fais, devenir rentable et aller chercher votre premier retrait Peu importe votre niveau actuel, peu importe votre situation professionnelle, tout le monde peut y arriver ! Dans quelques minutes je compose un numéro en direct pour offrir les 50 000 € — et restez bien jusqu'au bout même si votre téléphone ne sonne pas, car j'ai un cadeau spécial pour certains d’entre vous Attention, ce n'est pas facile :", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/02_Slide-02_Objectif-50k.jpg", "fileHd": "slides/02_Slide-02_Objectif-50k.png", "dlNameHd": "02_Event7-Slide2_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 3, "posStr": "03", "figmaLabel": "Slide 3", "title": "Disclaimer", "kind": "original", "note": "Disclaimer Lui, qui est tiré au sort, même si je vais l'accompagner, est, comme tous les élèves qu'on accompagne, doit absolument vouloir se former On ne va pas lui apprendre une méthode magique qui va le rendre millionnaire en quelques secondes. Le trading comporte des risques ! Rien n'est garanti. C'est complètement illégal, et celui qui vous dira que c'est garanti est un escroc.", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/03_Slide-03_Disclaimer.jpg", "fileHd": "slides/03_Slide-03_Disclaimer.png", "dlNameHd": "03_Event7-Slide3_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 4, "posStr": "04", "figmaLabel": "Slide 4", "title": "Alerte & légitimité", "kind": "original", "note": "Alerte : on parlera aussi d'un programme payant auquel certains parmi vous pourront avoir accès si vous êtes éligible. Si vous voulez juste voir le tirage au sort sans ce programme payant, vous pouvez très bien. Rien n'est obligatoire. Vous êtes libre de faire ce que vous voulez, mais je préfère être directement honnête et cash avec vous Pourquoi on commence ? Pourquoi je suis la bonne personne pour vous accompagner sur les marchés ?", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/04_Slide-04_Alerte-programme.jpg", "fileHd": "slides/04_Slide-04_Alerte-programme.png", "dlNameHd": "04_Event7-Slide4_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 5, "posStr": "05", "figmaLabel": "Slide 5A", "title": "Mon parcours (2021–2023)", "kind": "designed", "note": "Voici mon parcours :", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/05_Slide-05A_Parcours-2021-2023.jpg", "fileHd": "slides/05_Slide-05A_Parcours-2021-2023.png", "dlNameHd": "05_Event7-Slide5A_4K.png", "sizeHd": "2,3 Mo", "fileFigma": "slides-figma/Slide-05A_Parcours-2021-2023.png", "dlNameFigma": "Event7-Slide5A-2065x1162.png", "sizeFigma": "1,0 Mo"}, {"pos": 6, "posStr": "06", "figmaLabel": "Slide 5B", "title": "Mon parcours (2024–2026)", "kind": "designed", "note": "Voici mon parcours :", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/06_Slide-05B_Parcours-2024-2026.jpg", "fileHd": "slides/06_Slide-05B_Parcours-2024-2026.png", "dlNameHd": "06_Event7-Slide5B_4K.png", "sizeHd": "1,3 Mo", "fileFigma": "slides-figma/Slide-05B_Parcours-2024-2026.png", "dlNameFigma": "Event7-Slide5B-2065x1162.png", "sizeFigma": "0,7 Mo"}, {"pos": 7, "posStr": "07", "figmaLabel": "Slide 6", "title": "Les trois piliers", "kind": "original", "note": "Maintenant que vous avez compris pourquoi je suis légitime à en parler, laissez-moi vous rappeler pourquoi la plupart des traders échouent seuls et les trois piliers qu'on a mis en place dans le mentorat pour leur permettre d'avoir des résultats que personne n'a. Nous avons composé le programme de trois pilliers", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/07_Slide-06_Trois-piliers.jpg", "fileHd": "slides/07_Slide-06_Trois-piliers.png", "dlNameHd": "07_Event7-Slide6_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 8, "posStr": "08", "figmaLabel": "Slide 7", "title": "Revue hebdo sur-mesure", "kind": "designed", "note": "revue hebdo sur-mesure : sur lequel tu peux m'expliquer toutes tes problématiques, et on peut les résoudre en direct, en face à face. On débloque les concepts / on évolue ensemble. Directement, un coach qui, par équipe, s'aide et se tire vers le haut pour vous motiver", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/08_Slide-07_Revue-hebdo.jpg", "fileHd": "slides/08_Slide-07_Revue-hebdo.png", "dlNameHd": "08_Event7-Slide7_4K.png", "sizeHd": "1,9 Mo", "fileFigma": "slides-figma/Slide-07_Revue-hebdo.png", "dlNameFigma": "Event7-Slide7-2065x1162.png", "sizeFigma": "0,9 Mo"}, {"pos": 9, "posStr": "09", "figmaLabel": "Slide 8", "title": "Ton plan sur-mesure", "kind": "designed", "note": "Ton plan sur mesure On analyse tes trades on trouve ce qui te bloque et on le corrige avec toi contrairement à 90 % des traders qui ne savent pas où ils vont, tous les jours, tu maîtrises et tu sais exactement ce que tu fais sur le marché.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/09_Slide-08_Plan-sur-mesure.jpg", "fileHd": "slides/09_Slide-08_Plan-sur-mesure.png", "dlNameHd": "09_Event7-Slide8_4K.png", "sizeHd": "0,9 Mo", "fileFigma": "slides-figma/Slide-08_Plan-sur-mesure.png", "dlNameFigma": "Event7-Slide8-2065x1162.png", "sizeFigma": "0,5 Mo"}, {"pos": 10, "posStr": "10", "figmaLabel": "Slide 9", "title": "Méthode express (KTA)", "kind": "designed", "note": "Méthode express : pas de perte de temps à regarder tout YouTube pour aller chercher des briques. Tu vas aller ensemble en un seul endroit Formation KTA : Apprendre ma stratégie étape par étape qui permet en 27j Mais aussi ces chapitres perdus : des chapitre inaccessible que je donne à sur une petite poignée de trader mais pourtant qui permettent de faire bcp plus. Pourquoi je ne les explique pas dans la KTA ? Parce qu'ils sont trop avancés pour les élèves de la KTA", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/10_Slide-09_Methode-express.jpg", "fileHd": "slides/10_Slide-09_Methode-express.png", "dlNameHd": "10_Event7-Slide9_4K.png", "sizeHd": "1,1 Mo", "fileFigma": "slides-figma/Slide-09_Methode-express.png", "dlNameFigma": "Event7-Slide9-2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 11, "posStr": "11", "figmaLabel": "Slide 10", "title": "Mes propres indicateurs", "kind": "designed", "note": "Mes propres indicateurs : Des outils privés ceux qu’il utilise en direct", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/11_Slide-10_Mes-indicateurs.jpg", "fileHd": "slides/11_Slide-10_Mes-indicateurs.png", "dlNameHd": "11_Event7-Slide10_4K.png", "sizeHd": "1,6 Mo", "fileFigma": "slides-figma/Slide-10_Mes-indicateurs.png", "dlNameFigma": "Event7-Slide10-2065x1162.png", "sizeFigma": "0,8 Mo"}, {"pos": 12, "posStr": "12", "figmaLabel": "Slide 11", "title": "Programme de live (3/jour)", "kind": "designed", "note": "3 lives/j sur lequel tu vois, en toute transparence, un éducateur prendre des trades en live devant toi Avec ces trois piliers, vous apprenez une méthode, tradez en direct, et on corrige vos trades sur mesure. Rien ne peut plus vous arrêter. Spécialement pour le tirage au sort de ce soir et les 50 000 €, il débloquera d'autres bonus.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/12_Slide-11_Programme-de-live.jpg", "fileHd": "slides/12_Slide-11_Programme-de-live.png", "dlNameHd": "12_Event7-Slide11_4K.png", "sizeHd": "1,4 Mo", "fileFigma": "slides-figma/Slide-11_Programme-de-live.png", "dlNameFigma": "Event7-Slide11-2065x1162.png", "sizeFigma": "0,7 Mo"}, {"pos": 13, "posStr": "13", "figmaLabel": "Slide 12", "title": "Mon WhatsApp perso", "kind": "designed", "note": "Mon Whatsapp Perso : Une question ? Tu m'écris directement là pour te répondre et corriger ta position.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/13_Slide-12_WhatsApp-perso.jpg", "fileHd": "slides/13_Slide-12_WhatsApp-perso.png", "dlNameHd": "13_Event7-Slide12_4K.png", "sizeHd": "0,7 Mo", "fileFigma": "slides-figma/Slide-12_WhatsApp-perso.png", "dlNameFigma": "Event7-Slide12-2065x1162.png", "sizeFigma": "0,5 Mo"}, {"pos": 14, "posStr": "14", "figmaLabel": "Slide 13", "title": "24h à Dubaï (Anne-Sophie)", "kind": "original", "note": "24h avec moi à Dubai : Vol et hôtel payés Que tu puisses faire une immersion complète dans nos bureaux ! Voir vraiment comment ça se passe dans la vie d'un trader et pouvoir l'appliquer par toi-même comme, par exemple, Anne-Sophie, qui, après avoir fait 10 000 €, a été invitée par mes sponsors à Dubaï et logée", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/14_Slide-13_Immersion-Dubai.jpg", "fileHd": "slides/14_Slide-13_Immersion-Dubai.png", "dlNameHd": "14_Event7-Slide13_Origine.png", "sizeHd": "2,3 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 15, "posStr": "15", "figmaLabel": "Slide 14", "title": "Atteindre ton objectif", "kind": "designed", "note": "Objectif ? Permettre à quelqu'un parmi vous d'atteindre son objectif : Pour avoir un complément de revenu, plus de liberté, sécuriser ta retraite Et je sais que c’est tout à fait possible : pourquoi ? Car nous avons déjà accompagné plusieurs centaines de traders qui ont pu avoir des résultats fantastiques", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/15_Slide-14_Atteindre-objectif.jpg", "fileHd": "slides/15_Slide-14_Atteindre-objectif.png", "dlNameHd": "15_Event7-Slide14_4K.png", "sizeHd": "1,5 Mo", "fileFigma": "slides-figma/Slide-14_Atteindre-objectif.png", "dlNameFigma": "Event7-Slide14-2065x1162.png", "sizeFigma": "0,7 Mo"}, {"pos": 16, "posStr": "16", "figmaLabel": "Slide 15", "title": "Témoignage · Antony", "kind": "designed", "note": "Lui, c'est Antony. Il avait jamais vu un graphique de sa vie. Il commence en août et il explose son compte en un mois. En octobre, il rejoint le mentorat. Son plus beau trade : 300 à 400 €.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/16_Slide-15_Temoignage-Antony.jpg", "fileHd": "slides/16_Slide-15_Temoignage-Antony.png", "dlNameHd": "16_Event7-Slide15_4K.png", "sizeHd": "2,1 Mo", "fileFigma": "slides-figma/Slide-15_Temoignage-Antony.png", "dlNameFigma": "Event7-Slide15-2065x1162.png", "sizeFigma": "1,0 Mo"}, {"pos": 17, "posStr": "17", "figmaLabel": "Slide 16", "title": "Témoignage · Romain", "kind": "designed", "note": "Lui, c'est Romain, cheminot et père de famille. Il avait commencé seul, sans formation, et il s'était brûlé les ailes. 5 mois après avoir rejoint la KTA, il est rentable : 1 200 € sur un trade, 2 500 € sur sa meilleure semaine.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/17_Slide-16_Temoignage-Romain.jpg", "fileHd": "slides/17_Slide-16_Temoignage-Romain.png", "dlNameHd": "17_Event7-Slide16_4K.png", "sizeHd": "2,7 Mo", "fileFigma": "slides-figma/Slide-16_Temoignage-Romain.png", "dlNameFigma": "Event7-Slide16-2065x1162.png", "sizeFigma": "1,3 Mo"}, {"pos": 18, "posStr": "18", "figmaLabel": "Slide 17", "title": "Témoignage · Priscilla", "kind": "designed", "note": "Et elle, c'est Priscilla. Elle aussi partait de zéro : elle a commencé le trading en septembre. Son plus beau trade : 10 000 €.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/18_Slide-17_Temoignage-Priscilla.jpg", "fileHd": "slides/18_Slide-17_Temoignage-Priscilla.png", "dlNameHd": "18_Event7-Slide17_4K.png", "sizeHd": "2,8 Mo", "fileFigma": "slides-figma/Slide-17_Temoignage-Priscilla.png", "dlNameFigma": "Event7-Slide17-2065x1162.png", "sizeFigma": "1,3 Mo"}, {"pos": 19, "posStr": "19", "figmaLabel": "Slide 18", "title": "Pourquoi cet événement", "kind": "original", "note": "Vous devez peut-être vous demander : « Mais donc, pourquoi on fait cet événement ? » Car oui il faut le dire 50.000€ c’est pas rien du tout c'est pas un simple événement. Le but simple totalement honnête : tester un nouveau programme de formation DIAMANT Voir si ce programme fait sens. Si un jour ok pourrait le proposer au grand public. Parcque oui 50.000€ ça fait cher mais enfin de compte esce vraiment cher en face des écoles de commerce des vos enfants ? Es-ce vraiment cher pour changer votre vie ? Es-ce vraiment cher pour pouvoir atteindre votre objectif ? Je crois pas En tout cas moi j’aurais été prêt à payer ça. Pas vous ?", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/19_Slide-18_Pourquoi-cet-evenement.jpg", "fileHd": "slides/19_Slide-18_Pourquoi-cet-evenement.png", "dlNameHd": "19_Event7-Slide18_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 20, "posStr": "20", "figmaLabel": "Slide 19", "title": "Prêts pour le tirage au sort ?", "kind": "designed", "note": "Est-ce que vous êtes prêt pour le tirage au sort ? Let's go !", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/20_Slide-19_Pret-tirage-au-sort.jpg", "fileHd": "slides/20_Slide-19_Pret-tirage-au-sort.png", "dlNameHd": "20_Event7-Slide19_4K.png", "sizeHd": "1,0 Mo", "fileFigma": "slides-figma/Slide-19_Pret-tirage-au-sort.png", "dlNameFigma": "Event7-Slide19-2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 21, "posStr": "21", "figmaLabel": "Slide 20", "title": "Transition tirage", "kind": "original", "note": "", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/21_Slide-20_Transition.jpg", "fileHd": "slides/21_Slide-20_Transition.png", "dlNameHd": "21_Event7-Slide20_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 22, "posStr": "22", "figmaLabel": "Slide 21", "title": "Bourse partielle (WhatsApp)", "kind": "original", "note": "Encore bravo à  ! Pour tous les autres : il n'y avait qu'une seule place gratuite en 1-to-1 avec moi. Mais en lisant vos candidatures cette semaine, on a vu énormément de profils ultra-sérieux qui veulent vraiment franchir un cap en 2027. Comme on lance notre nouveau format de mentorat sur 90 jours en janvier, mon équipe a sélectionné les dossiers éligibles pour leur offrir une bourse partielle. Ils vous écrivent en privé sur WhatsApp dès ce soir et demain matin pour vous dire si votre dossier est retenu et vous expliquer comment ça marche. Gardez donc un œil sur votre WhatsApp ! Si vous le recevez, je vous invite fortement à décrocher pour être sûr de regarder l'opportunité qu'on vous offre. Attention, il y aura uniquement 100 places pour ces débuts d'année. Verifer votre whatsapp meme pillier que moi", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/22_Slide-21_Bourse-WhatsApp.jpg", "fileHd": "slides/22_Slide-21_Bourse-WhatsApp.png", "dlNameHd": "22_Event7-Slide21_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 23, "posStr": "23", "figmaLabel": "Slide 22", "title": "Coaching groupé", "kind": "original", "note": "Ceux qui seront appelés, vous débloquerez exactement le même programme que ce que je vous ai présenté, avec du coaching groupé et forcément par moi, qui vous accompagne. Sinon, c'est pas possible, mais des traders rentables qui ont fait leur preuve, gagné des centaines de milliers d'euros devant vous", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/23_Slide-22_Coaching-groupe.jpg", "fileHd": "slides/23_Slide-22_Coaching-groupe.png", "dlNameHd": "23_Event7-Slide22_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 24, "posStr": "24", "figmaLabel": "Slide 23", "title": "Le potentiel du trading", "kind": "original", "note": "Peu importe si vous êtes appelé ou pas, n'oubliez pas que le trading a le potentiel de changer votre vie, comme il a changé la mienne. Mais attention, je ne suis pas l'approuvant du rêve. Ça n'est pas facile : vous n'allez pas devenir millionnaire, mais avec un bon fil, une bonne méthode, vous pouvez réussir.", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/24_Slide-23_Potentiel-trading.jpg", "fileHd": "slides/24_Slide-23_Potentiel-trading.png", "dlNameHd": "24_Event7-Slide23_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 25, "posStr": "25", "figmaLabel": "Slide 24", "title": "À très bientôt", "kind": "original", "note": "À très bientôt. !", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/25_Slide-24_A-tres-bientot.jpg", "fileHd": "slides/25_Slide-24_A-tres-bientot.png", "dlNameHd": "25_Event7-Slide24_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 26, "posStr": "26", "figmaLabel": "Slide 25", "title": "Clôture 1", "kind": "original", "note": "", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/26_Slide-25_Cloture-1.jpg", "fileHd": "slides/26_Slide-25_Cloture-1.png", "dlNameHd": "26_Event7-Slide25_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 27, "posStr": "27", "figmaLabel": "Slide 26", "title": "Clôture 2", "kind": "original", "note": "", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/27_Slide-26_Cloture-2.jpg", "fileHd": "slides/27_Slide-26_Cloture-2.png", "dlNameHd": "27_Event7-Slide26_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}];
+    const DL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
 
-    grid.innerHTML = SLIDES.map((s, idx) => `
-      <article class="card">
-        <button class="thumb-btn" type="button" data-idx="${idx}" aria-label="Voir ${s.badge} — ${s.title}">
-          <img src="${s.thumb}" alt="${s.badge} — ${s.title}" loading="${idx < 4 ? 'eager' : 'lazy'}" />
+    const filmstrip = document.getElementById('filmstrip');
+    const deckGrid = document.getElementById('deckGrid');
+    const stageImg = document.getElementById('stageImg');
+    const stagePos = document.getElementById('stagePos');
+    const stageKind = document.getElementById('stageKind');
+    const stageTitle = document.getElementById('stageTitle');
+    const stageRef = document.getElementById('stageRef');
+    const stageNote = document.getElementById('stageNote');
+    const stageDlHd = document.getElementById('stageDlHd');
+    const stageDlHdLabel = document.getElementById('stageDlHdLabel');
+    const stageDlFigma = document.getElementById('stageDlFigma');
+
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbSub = document.getElementById('lbSub');
+    const lbDl = document.getElementById('lbDl');
+
+    let currentIdx = 0;
+
+    // Build filmstrip (01..27)
+    filmstrip.innerHTML = SLIDES.map((s, i) => `
+      <button class="film-item ${s.kind === 'designed' ? 'is-designed' : ''} ${i === 0 ? 'active' : ''}"
+              type="button" data-idx="${i}" role="option" aria-selected="${i === 0}">
+        <div class="film-thumb">
+          <img src="${s.thumb}" alt="${s.posStr} — ${s.title}" />
+        </div>
+        <div class="film-label">
+          <span>${s.posStr}</span>
+          <span>${s.figmaLabel}</span>
+        </div>
+      </button>
+    `).join('');
+
+    // Build clean chronological grid
+    deckGrid.innerHTML = SLIDES.map((s, i) => `
+      <article class="slide-tile" data-kind="${s.kind}" data-idx="${i}">
+        <button class="tile-preview" type="button" data-open="${i}" aria-label="Afficher ${s.posStr} — ${s.title}">
+          <img src="${s.thumb}" alt="${s.posStr} — ${s.title}" />
         </button>
-        <div class="card-body">
-          <div class="card-info">
-            <span class="card-badge">${s.badge}</span>
-            <h2 class="card-title">${s.title}</h2>
+        <div class="tile-caption">
+          <div class="tile-text">
+            <h3 class="tile-title">${s.posStr} — ${s.title}</h3>
+            <span class="tile-sub">
+              <span class="tile-dot ${s.kind === 'designed' ? 'designed' : ''}"></span>
+              ${s.figmaLabel} — ${s.kind === 'designed' ? 'Créée (4K)' : 'Conservée'}
+            </span>
           </div>
-          <div class="card-actions">
-            <a class="dl-btn primary" href="${s.file4k}" download="${s.dlName4k}">${DL_ICON} PNG 4K</a>
-            <a class="dl-btn" href="${s.fileFigma}" download="${s.dlNameFigma}">${DL_ICON} Figma</a>
-          </div>
+          <a class="tile-dl" href="${s.fileHd}" download="${s.dlNameHd}" title="Télécharger ${s.dlNameHd}">
+            ${DL_SVG} PNG
+          </a>
         </div>
       </article>
     `).join('');
 
-    const lb = document.getElementById('lb');
-    const lbImg = document.getElementById('lbImg');
-    const lbBadge = document.getElementById('lbBadge');
-    const lbTitle = document.getElementById('lbTitle');
-    const lbDl4k = document.getElementById('lbDl4k');
-    const lbDlFigma = document.getElementById('lbDlFigma');
-    let cur = 0;
+    function setActive(idx, scrollStrip = true) {
+      currentIdx = (idx + SLIDES.length) % SLIDES.length;
+      const s = SLIDES[currentIdx];
 
-    function showLb(i) {
-      cur = (i + SLIDES.length) % SLIDES.length;
-      const s = SLIDES[cur];
-      lbImg.src = s.fileFigma;
-      lbImg.alt = s.badge + ' — ' + s.title;
-      lbBadge.textContent = s.badge + ' · ' + (cur + 1) + '/' + SLIDES.length;
-      lbTitle.textContent = s.title;
-      lbDl4k.href = s.file4k;
-      lbDl4k.download = s.dlName4k;
-      lbDlFigma.href = s.fileFigma;
-      lbDlFigma.download = s.dlNameFigma;
+      stageImg.src = s.fileFigma || s.fileHd;
+      stageImg.alt = `${s.posStr} — ${s.title}`;
+      stagePos.textContent = `Slide ${s.posStr} sur ${SLIDES.length}`;
+      stageKind.textContent = s.kind === 'designed' ? 'Nouvelle slide' : 'Slide conservée';
+      stageKind.className = 'status-pill' + (s.kind === 'designed' ? ' designed' : '');
+      stageTitle.textContent = s.title;
+      stageRef.textContent = `Référence : ${s.figmaLabel} — ${s.resLabel}`;
+      stageNote.textContent = s.note || 'Aucune note enregistrée pour cette slide.';
+
+      stageDlHd.href = s.fileHd;
+      stageDlHd.download = s.dlNameHd;
+      stageDlHdLabel.textContent = s.kind === 'designed'
+        ? `Télécharger 4K (${s.sizeHd})`
+        : `Télécharger PNG (${s.sizeHd})`;
+
+      if (s.fileFigma) {
+        stageDlFigma.style.display = 'inline-flex';
+        stageDlFigma.href = s.fileFigma;
+        stageDlFigma.download = s.dlNameFigma;
+        stageDlFigma.textContent = `Format Figma (${s.sizeFigma})`;
+      } else {
+        stageDlFigma.style.display = 'none';
+      }
+
+      filmstrip.querySelectorAll('.film-item').forEach((btn, i) => {
+        const on = i === currentIdx;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on && scrollStrip) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
     }
 
-    grid.querySelectorAll('.thumb-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        showLb(Number(btn.dataset.idx));
-        lb.classList.add('open');
+    function openLightbox(idx) {
+      setActive(idx, false);
+      const s = SLIDES[currentIdx];
+      lbImg.src = s.fileHd;
+      lbImg.alt = `${s.posStr} — ${s.title}`;
+      lbTitle.textContent = `${s.posStr} — ${s.title}`;
+      lbSub.textContent = `${s.figmaLabel} — ${s.resLabel}`;
+      lbDl.href = s.fileHd;
+      lbDl.download = s.dlNameHd;
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+
+    filmstrip.addEventListener('click', (e) => {
+      const btn = e.target.closest('.film-item');
+      if (btn) setActive(Number(btn.dataset.idx));
+    });
+
+    deckGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-open]');
+      if (btn) {
+        openLightbox(Number(btn.dataset.open));
+      }
+    });
+
+    document.getElementById('stagePrev').addEventListener('click', () => setActive(currentIdx - 1));
+    document.getElementById('stageNext').addEventListener('click', () => setActive(currentIdx + 1));
+    stageImg.addEventListener('click', () => openLightbox(currentIdx));
+    document.getElementById('stageZoom').addEventListener('click', () => openLightbox(currentIdx));
+
+    document.getElementById('lbPrev').addEventListener('click', () => openLightbox(currentIdx - 1));
+    document.getElementById('lbNext').addEventListener('click', () => openLightbox(currentIdx + 1));
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'lbBackdrop') closeLightbox();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const f = tab.dataset.filter;
+        deckGrid.querySelectorAll('.slide-tile').forEach((tile) => {
+          tile.hidden = f !== 'all' && tile.dataset.kind !== f;
+        });
       });
     });
 
-    document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
-    document.getElementById('lbPrev').addEventListener('click', () => showLb(cur - 1));
-    document.getElementById('lbNext').addEventListener('click', () => showLb(cur + 1));
-    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.classList.remove('open'); });
-    document.addEventListener('keydown', e => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') lb.classList.remove('open');
-      if (e.key === 'ArrowLeft') showLb(cur - 1);
-      if (e.key === 'ArrowRight') showLb(cur + 1);
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          setActive(currentIdx + (e.key === 'ArrowRight' ? 1 : -1));
+        }
+      }
     });
+
+    // Open the Stage preview on the first newly created slide (05 / Slide 5A) while keeping 01..27 ordered from 01
+    setActive(4, false);
   </script>
 </body>
 </html>
