@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Event 7 — Présentation complète (27 slides)</title>
+  <title>Event 7 — 15 slides</title>
   <style>
     @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400; font-display: swap; src: url('fonts/plus-jakarta-sans-400-normal.ttf') format('truetype'); }
     @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 500; font-display: swap; src: url('fonts/plus-jakarta-sans-500-normal.ttf') format('truetype'); }
@@ -21,7 +21,6 @@
       --rule: #DEDCD5;
       --rule-strong: #C9C6BD;
       --crimson: #C8231B;
-      --green: #1E7A46;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -200,7 +199,7 @@
       place-items: center;
       cursor: pointer;
       backdrop-filter: blur(6px);
-      transition: background 0.14s ease, transform 0.14s ease;
+      transition: background 0.14s ease;
     }
 
     .stage-nav-btn:hover {
@@ -234,10 +233,9 @@
       color: var(--ink);
     }
 
-    .status-pill {
+    .ref-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       font-size: 12px;
       font-weight: 600;
       padding: 4px 10px;
@@ -245,24 +243,7 @@
       background: var(--paper);
       color: var(--ink-2);
       border: 1px solid var(--rule);
-    }
-
-    .status-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--muted);
-    }
-
-    .status-pill.designed {
-      background: rgba(200, 35, 27, 0.08);
-      color: #9A1B14;
-      border-color: rgba(200, 35, 27, 0.22);
-    }
-
-    .status-pill.designed::before {
-      background: var(--crimson);
+      white-space: nowrap;
     }
 
     .stage-heading {
@@ -332,9 +313,6 @@
     .filmstrip-wrap {
       border-top: 1px solid var(--rule);
       padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
     .filmstrip {
@@ -347,7 +325,7 @@
     }
 
     .film-item {
-      flex: 0 0 108px;
+      flex: 0 0 112px;
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -376,19 +354,9 @@
       display: block;
     }
 
-    .film-item.is-designed .film-thumb::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--crimson);
-    }
-
     .film-item.active .film-thumb {
-      border-color: var(--ink);
-      outline-color: var(--ink);
+      border-color: var(--crimson);
+      outline-color: var(--crimson);
     }
 
     .film-label {
@@ -404,13 +372,13 @@
       color: var(--ink);
     }
 
-    /* Full Deck Contact Sheet Grid */
+    /* Full Deck Contact Sheet Grid (3x5 = 15 slides) */
     .sheet-head {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--rule);
       margin-bottom: 24px;
       flex-wrap: wrap;
@@ -422,33 +390,10 @@
       letter-spacing: -0.015em;
     }
 
-    .filter-tabs {
-      display: inline-flex;
-      background: var(--paper-alt);
-      border: 1px solid var(--rule);
-      border-radius: 9px;
-      padding: 3px;
-      gap: 2px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      height: 32px;
-      padding: 0 13px;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--ink-2);
+    .sheet-count {
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.14s ease, color 0.14s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--white);
-      color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .deck-grid {
@@ -461,10 +406,6 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-
-    .slide-tile[hidden] {
-      display: none;
     }
 
     .tile-preview {
@@ -522,21 +463,6 @@
       font-size: 12.5px;
       font-weight: 500;
       color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .tile-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--rule-strong);
-      flex-shrink: 0;
-    }
-
-    .tile-dot.designed {
-      background: var(--crimson);
     }
 
     .tile-dl {
@@ -588,6 +514,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     .lb-meta {
@@ -696,21 +623,21 @@
     <div class="topbar-inner">
       <div class="brand">
         <h1>Event 7</h1>
-        <span>27 slides dans l'ordre du live (13 créées, 14 conservées)</span>
+        <span>15 slides dans l'ordre du live</span>
       </div>
       <div class="pack-actions">
-        <a class="btn primary" href="downloads/Event-7_13-nouvelles-slides-4K.zip" download="Event-7_13-nouvelles-slides-4K.zip">
+        <a class="btn primary" href="downloads/Event-7_15-slides-4K.zip" download="Event-7_15-slides-4K.zip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          13 nouvelles slides (.zip 4K) <span class="sz">(21,0 Mo)</span>
+          Télécharger les 15 slides (.zip 4K) <span class="sz">(28,8 Mo)</span>
         </a>
-        <a class="btn" href="downloads/Event-7_Deck-complet-27-slides.zip" download="Event-7_Deck-complet-27-slides.zip">
-          Deck complet 27 slides (.zip) <span class="sz">(31,3 Mo)</span>
+        <a class="btn" href="downloads/Event-7_15-slides-Figma.zip" download="Event-7_15-slides-Figma.zip">
+          Format Figma 2065×1162 (.zip) <span class="sz">(14,2 Mo)</span>
         </a>
-        <a class="btn" href="downloads/Event-7_Complet_27-slides.pdf" download="Event-7_Complet_27-slides.pdf">
-          PDF <span class="sz">(19,9 Mo)</span>
+        <a class="btn" href="downloads/Event-7_15-slides.pdf" download="Event-7_15-slides.pdf">
+          PDF <span class="sz">(19,5 Mo)</span>
         </a>
-        <a class="btn" href="downloads/Event-7_Complet_27-slides.pptx" download="Event-7_Complet_27-slides.pptx">
-          PowerPoint <span class="sz">(21,1 Mo)</span>
+        <a class="btn" href="downloads/Event-7_15-slides.pptx" download="Event-7_15-slides.pptx">
+          PowerPoint <span class="sz">(29,0 Mo)</span>
         </a>
       </div>
     </div>
@@ -720,7 +647,7 @@
     <section class="stage-panel" aria-label="Visionneuse de présentation">
       <div class="stage-split">
         <div class="stage-frame-wrap">
-          <img id="stageImg" src="thumbs/01_Slide-01_Ouverture-live.jpg" alt="Slide 01 — Ouverture du live" />
+          <img id="stageImg" src="slides-figma/01_slide-05a-parcours-2021-2023.png" alt="Slide 01 — Mon parcours (2021–2023)" />
           <button class="stage-nav-btn prev" id="stagePrev" type="button" aria-label="Slide précédente">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
@@ -732,26 +659,28 @@
         <div class="stage-aside">
           <div>
             <div class="stage-meta-top">
-              <span class="stage-pos" id="stagePos">Slide 01 sur 27</span>
-              <span class="status-pill" id="stageKind">Slide conservée</span>
+              <span class="stage-pos" id="stagePos">Slide 01 sur 15</span>
+              <span class="ref-pill" id="stageRefPill">Référence Figma : Slide 5A</span>
             </div>
             <div class="stage-heading" style="margin-top: 14px;">
-              <h2 id="stageTitle">Ouverture du live</h2>
-              <span class="stage-ref" id="stageRef">Référence : Slide 1 — 2065 × 1162 (Origine)</span>
+              <h2 id="stageTitle">Mon parcours (2021–2023)</h2>
+              <span class="stage-ref">3840 × 2160 (4K) &amp; 2065 × 1162 (Figma)</span>
             </div>
           </div>
 
           <div class="note-box">
             <span class="note-label">Notes de passage (script)</span>
-            <p class="note-text" id="stageNote">Salut à tous, bienvenue à vous. J&#x27;espère que vous êtes chaud, j&#x27;espère que vous êtes brûlant ! D&#x27;où vous nous regardez ? Qui a son téléphone à côté de lui ?</p>
+            <p class="note-text" id="stageNote">Voici mon parcours : de mes débuts sur les chantiers en 2021 à ma rentabilité sans indicateur en 2022, puis Top 2 VantageFX (+586,72 %) et la naissance de la KTA en 2023.</p>
           </div>
 
           <div class="stage-dl-row">
-            <a class="btn primary" id="stageDlHd" href="slides/01_Slide-01_Ouverture-live.png" download="01_Event7-Slide1_Origine.png">
+            <a class="btn primary" id="stageDl4k" href="slides-4k/01_slide-05a-parcours-2021-2023.png" download="01_Event7-Slide5A_4K.png">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span id="stageDlHdLabel">Télécharger PNG (0,6 Mo)</span>
+              <span id="stageDl4kLabel">Télécharger 4K (2,5 Mo)</span>
             </a>
-            <a class="btn" id="stageDlFigma" href="#" style="display: none;">Format Figma (2065×1162)</a>
+            <a class="btn" id="stageDlFigma" href="slides-figma/01_slide-05a-parcours-2021-2023.png" download="01_Event7-Slide5A_2065x1162.png">
+              Format Figma (1,1 Mo)
+            </a>
             <button class="btn btn-ghost-icon" id="stageZoom" type="button" aria-label="Afficher en plein écran" title="Plein écran">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
             </button>
@@ -760,18 +689,14 @@
       </div>
 
       <div class="filmstrip-wrap">
-        <div class="filmstrip" id="filmstrip" role="listbox" aria-label="Toutes les slides dans l'ordre"></div>
+        <div class="filmstrip" id="filmstrip" role="listbox" aria-label="Les 15 slides dans l'ordre"></div>
       </div>
     </section>
 
     <section aria-label="Planche complète des slides">
       <div class="sheet-head">
-        <h2>Toutes les slides dans l'ordre</h2>
-        <div class="filter-tabs" role="tablist" aria-label="Filtrer les slides">
-          <button class="tab-btn active" type="button" data-filter="all">Toutes (27)</button>
-          <button class="tab-btn" type="button" data-filter="designed">Créées pour Event 7 (13)</button>
-          <button class="tab-btn" type="button" data-filter="original">Conservées d'origine (14)</button>
-        </div>
+        <h2>Toutes les slides dans l'ordre — 01 à 15</h2>
+        <span class="sheet-count">15 visuels prêts à importer</span>
       </div>
       <div class="deck-grid" id="deckGrid"></div>
     </section>
@@ -784,7 +709,8 @@
         <span id="lbSub"></span>
       </div>
       <div class="lb-top-actions">
-        <a class="lb-btn primary" id="lbDl" href="#" download>Télécharger PNG</a>
+        <a class="lb-btn primary" id="lbDl" href="#" download>Télécharger 4K</a>
+        <a class="lb-btn" id="lbDlFigma" href="#" download>Format Figma</a>
         <button class="lb-btn" id="lbClose" type="button">Fermer (Échap)</button>
       </div>
     </div>
@@ -800,19 +726,18 @@
   </div>
 
   <script>
-    const SLIDES = [{"pos": 1, "posStr": "01", "figmaLabel": "Slide 1", "title": "Ouverture du live", "kind": "original", "note": "Salut à tous, bienvenue à vous. J'espère que vous êtes chaud, j'espère que vous êtes brûlant ! D'où vous nous regardez ? Qui a son téléphone à côté de lui ?", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/01_Slide-01_Ouverture-live.jpg", "fileHd": "slides/01_Slide-01_Ouverture-live.png", "dlNameHd": "01_Event7-Slide1_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 2, "posStr": "02", "figmaLabel": "Slide 2", "title": "Mentorat 50 000 €", "kind": "original", "note": "Objectif de ce soir : Tirer au sort le gagnant du mentorat à 50 000 € 90 jours pour venir apprendre à trader exactement comme je le fais, devenir rentable et aller chercher votre premier retrait Peu importe votre niveau actuel, peu importe votre situation professionnelle, tout le monde peut y arriver ! Dans quelques minutes je compose un numéro en direct pour offrir les 50 000 € — et restez bien jusqu'au bout même si votre téléphone ne sonne pas, car j'ai un cadeau spécial pour certains d’entre vous Attention, ce n'est pas facile :", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/02_Slide-02_Objectif-50k.jpg", "fileHd": "slides/02_Slide-02_Objectif-50k.png", "dlNameHd": "02_Event7-Slide2_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 3, "posStr": "03", "figmaLabel": "Slide 3", "title": "Disclaimer", "kind": "original", "note": "Disclaimer Lui, qui est tiré au sort, même si je vais l'accompagner, est, comme tous les élèves qu'on accompagne, doit absolument vouloir se former On ne va pas lui apprendre une méthode magique qui va le rendre millionnaire en quelques secondes. Le trading comporte des risques ! Rien n'est garanti. C'est complètement illégal, et celui qui vous dira que c'est garanti est un escroc.", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/03_Slide-03_Disclaimer.jpg", "fileHd": "slides/03_Slide-03_Disclaimer.png", "dlNameHd": "03_Event7-Slide3_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 4, "posStr": "04", "figmaLabel": "Slide 4", "title": "Alerte & légitimité", "kind": "original", "note": "Alerte : on parlera aussi d'un programme payant auquel certains parmi vous pourront avoir accès si vous êtes éligible. Si vous voulez juste voir le tirage au sort sans ce programme payant, vous pouvez très bien. Rien n'est obligatoire. Vous êtes libre de faire ce que vous voulez, mais je préfère être directement honnête et cash avec vous Pourquoi on commence ? Pourquoi je suis la bonne personne pour vous accompagner sur les marchés ?", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/04_Slide-04_Alerte-programme.jpg", "fileHd": "slides/04_Slide-04_Alerte-programme.png", "dlNameHd": "04_Event7-Slide4_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 5, "posStr": "05", "figmaLabel": "Slide 5A", "title": "Mon parcours (2021–2023)", "kind": "designed", "note": "Voici mon parcours :", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/05_Slide-05A_Parcours-2021-2023.jpg", "fileHd": "slides/05_Slide-05A_Parcours-2021-2023.png", "dlNameHd": "05_Event7-Slide5A_4K.png", "sizeHd": "2,3 Mo", "fileFigma": "slides-figma/Slide-05A_Parcours-2021-2023.png", "dlNameFigma": "Event7-Slide5A-2065x1162.png", "sizeFigma": "1,0 Mo"}, {"pos": 6, "posStr": "06", "figmaLabel": "Slide 5B", "title": "Mon parcours (2024–2026)", "kind": "designed", "note": "Voici mon parcours :", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/06_Slide-05B_Parcours-2024-2026.jpg", "fileHd": "slides/06_Slide-05B_Parcours-2024-2026.png", "dlNameHd": "06_Event7-Slide5B_4K.png", "sizeHd": "1,3 Mo", "fileFigma": "slides-figma/Slide-05B_Parcours-2024-2026.png", "dlNameFigma": "Event7-Slide5B-2065x1162.png", "sizeFigma": "0,7 Mo"}, {"pos": 7, "posStr": "07", "figmaLabel": "Slide 6", "title": "Les trois piliers", "kind": "original", "note": "Maintenant que vous avez compris pourquoi je suis légitime à en parler, laissez-moi vous rappeler pourquoi la plupart des traders échouent seuls et les trois piliers qu'on a mis en place dans le mentorat pour leur permettre d'avoir des résultats que personne n'a. Nous avons composé le programme de trois pilliers", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/07_Slide-06_Trois-piliers.jpg", "fileHd": "slides/07_Slide-06_Trois-piliers.png", "dlNameHd": "07_Event7-Slide6_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 8, "posStr": "08", "figmaLabel": "Slide 7", "title": "Revue hebdo sur-mesure", "kind": "designed", "note": "revue hebdo sur-mesure : sur lequel tu peux m'expliquer toutes tes problématiques, et on peut les résoudre en direct, en face à face. On débloque les concepts / on évolue ensemble. Directement, un coach qui, par équipe, s'aide et se tire vers le haut pour vous motiver", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/08_Slide-07_Revue-hebdo.jpg", "fileHd": "slides/08_Slide-07_Revue-hebdo.png", "dlNameHd": "08_Event7-Slide7_4K.png", "sizeHd": "1,9 Mo", "fileFigma": "slides-figma/Slide-07_Revue-hebdo.png", "dlNameFigma": "Event7-Slide7-2065x1162.png", "sizeFigma": "0,9 Mo"}, {"pos": 9, "posStr": "09", "figmaLabel": "Slide 8", "title": "Ton plan sur-mesure", "kind": "designed", "note": "Ton plan sur mesure On analyse tes trades on trouve ce qui te bloque et on le corrige avec toi contrairement à 90 % des traders qui ne savent pas où ils vont, tous les jours, tu maîtrises et tu sais exactement ce que tu fais sur le marché.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/09_Slide-08_Plan-sur-mesure.jpg", "fileHd": "slides/09_Slide-08_Plan-sur-mesure.png", "dlNameHd": "09_Event7-Slide8_4K.png", "sizeHd": "0,9 Mo", "fileFigma": "slides-figma/Slide-08_Plan-sur-mesure.png", "dlNameFigma": "Event7-Slide8-2065x1162.png", "sizeFigma": "0,5 Mo"}, {"pos": 10, "posStr": "10", "figmaLabel": "Slide 9", "title": "Méthode express (KTA)", "kind": "designed", "note": "Méthode express : pas de perte de temps à regarder tout YouTube pour aller chercher des briques. Tu vas aller ensemble en un seul endroit Formation KTA : Apprendre ma stratégie étape par étape qui permet en 27j Mais aussi ces chapitres perdus : des chapitre inaccessible que je donne à sur une petite poignée de trader mais pourtant qui permettent de faire bcp plus. Pourquoi je ne les explique pas dans la KTA ? Parce qu'ils sont trop avancés pour les élèves de la KTA", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/10_Slide-09_Methode-express.jpg", "fileHd": "slides/10_Slide-09_Methode-express.png", "dlNameHd": "10_Event7-Slide9_4K.png", "sizeHd": "1,1 Mo", "fileFigma": "slides-figma/Slide-09_Methode-express.png", "dlNameFigma": "Event7-Slide9-2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 11, "posStr": "11", "figmaLabel": "Slide 10", "title": "Mes propres indicateurs", "kind": "designed", "note": "Mes propres indicateurs : Des outils privés ceux qu’il utilise en direct", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/11_Slide-10_Mes-indicateurs.jpg", "fileHd": "slides/11_Slide-10_Mes-indicateurs.png", "dlNameHd": "11_Event7-Slide10_4K.png", "sizeHd": "1,6 Mo", "fileFigma": "slides-figma/Slide-10_Mes-indicateurs.png", "dlNameFigma": "Event7-Slide10-2065x1162.png", "sizeFigma": "0,8 Mo"}, {"pos": 12, "posStr": "12", "figmaLabel": "Slide 11", "title": "Programme de live (3/jour)", "kind": "designed", "note": "3 lives/j sur lequel tu vois, en toute transparence, un éducateur prendre des trades en live devant toi Avec ces trois piliers, vous apprenez une méthode, tradez en direct, et on corrige vos trades sur mesure. Rien ne peut plus vous arrêter. Spécialement pour le tirage au sort de ce soir et les 50 000 €, il débloquera d'autres bonus.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/12_Slide-11_Programme-de-live.jpg", "fileHd": "slides/12_Slide-11_Programme-de-live.png", "dlNameHd": "12_Event7-Slide11_4K.png", "sizeHd": "1,4 Mo", "fileFigma": "slides-figma/Slide-11_Programme-de-live.png", "dlNameFigma": "Event7-Slide11-2065x1162.png", "sizeFigma": "0,7 Mo"}, {"pos": 13, "posStr": "13", "figmaLabel": "Slide 12", "title": "Mon WhatsApp perso", "kind": "designed", "note": "Mon Whatsapp Perso : Une question ? Tu m'écris directement là pour te répondre et corriger ta position.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/13_Slide-12_WhatsApp-perso.jpg", "fileHd": "slides/13_Slide-12_WhatsApp-perso.png", "dlNameHd": "13_Event7-Slide12_4K.png", "sizeHd": "0,7 Mo", "fileFigma": "slides-figma/Slide-12_WhatsApp-perso.png", "dlNameFigma": "Event7-Slide12-2065x1162.png", "sizeFigma": "0,5 Mo"}, {"pos": 14, "posStr": "14", "figmaLabel": "Slide 13", "title": "24h à Dubaï (Anne-Sophie)", "kind": "original", "note": "24h avec moi à Dubai : Vol et hôtel payés Que tu puisses faire une immersion complète dans nos bureaux ! Voir vraiment comment ça se passe dans la vie d'un trader et pouvoir l'appliquer par toi-même comme, par exemple, Anne-Sophie, qui, après avoir fait 10 000 €, a été invitée par mes sponsors à Dubaï et logée", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/14_Slide-13_Immersion-Dubai.jpg", "fileHd": "slides/14_Slide-13_Immersion-Dubai.png", "dlNameHd": "14_Event7-Slide13_Origine.png", "sizeHd": "2,3 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 15, "posStr": "15", "figmaLabel": "Slide 14", "title": "Atteindre ton objectif", "kind": "designed", "note": "Objectif ? Permettre à quelqu'un parmi vous d'atteindre son objectif : Pour avoir un complément de revenu, plus de liberté, sécuriser ta retraite Et je sais que c’est tout à fait possible : pourquoi ? Car nous avons déjà accompagné plusieurs centaines de traders qui ont pu avoir des résultats fantastiques", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/15_Slide-14_Atteindre-objectif.jpg", "fileHd": "slides/15_Slide-14_Atteindre-objectif.png", "dlNameHd": "15_Event7-Slide14_4K.png", "sizeHd": "1,5 Mo", "fileFigma": "slides-figma/Slide-14_Atteindre-objectif.png", "dlNameFigma": "Event7-Slide14-2065x1162.png", "sizeFigma": "0,7 Mo"}, {"pos": 16, "posStr": "16", "figmaLabel": "Slide 15", "title": "Témoignage · Antony", "kind": "designed", "note": "Lui, c'est Antony. Il avait jamais vu un graphique de sa vie. Il commence en août et il explose son compte en un mois. En octobre, il rejoint le mentorat. Son plus beau trade : 300 à 400 €.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/16_Slide-15_Temoignage-Antony.jpg", "fileHd": "slides/16_Slide-15_Temoignage-Antony.png", "dlNameHd": "16_Event7-Slide15_4K.png", "sizeHd": "2,1 Mo", "fileFigma": "slides-figma/Slide-15_Temoignage-Antony.png", "dlNameFigma": "Event7-Slide15-2065x1162.png", "sizeFigma": "1,0 Mo"}, {"pos": 17, "posStr": "17", "figmaLabel": "Slide 16", "title": "Témoignage · Romain", "kind": "designed", "note": "Lui, c'est Romain, cheminot et père de famille. Il avait commencé seul, sans formation, et il s'était brûlé les ailes. 5 mois après avoir rejoint la KTA, il est rentable : 1 200 € sur un trade, 2 500 € sur sa meilleure semaine.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/17_Slide-16_Temoignage-Romain.jpg", "fileHd": "slides/17_Slide-16_Temoignage-Romain.png", "dlNameHd": "17_Event7-Slide16_4K.png", "sizeHd": "2,7 Mo", "fileFigma": "slides-figma/Slide-16_Temoignage-Romain.png", "dlNameFigma": "Event7-Slide16-2065x1162.png", "sizeFigma": "1,3 Mo"}, {"pos": 18, "posStr": "18", "figmaLabel": "Slide 17", "title": "Témoignage · Priscilla", "kind": "designed", "note": "Et elle, c'est Priscilla. Elle aussi partait de zéro : elle a commencé le trading en septembre. Son plus beau trade : 10 000 €.", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/18_Slide-17_Temoignage-Priscilla.jpg", "fileHd": "slides/18_Slide-17_Temoignage-Priscilla.png", "dlNameHd": "18_Event7-Slide17_4K.png", "sizeHd": "2,8 Mo", "fileFigma": "slides-figma/Slide-17_Temoignage-Priscilla.png", "dlNameFigma": "Event7-Slide17-2065x1162.png", "sizeFigma": "1,3 Mo"}, {"pos": 19, "posStr": "19", "figmaLabel": "Slide 18", "title": "Pourquoi cet événement", "kind": "original", "note": "Vous devez peut-être vous demander : « Mais donc, pourquoi on fait cet événement ? » Car oui il faut le dire 50.000€ c’est pas rien du tout c'est pas un simple événement. Le but simple totalement honnête : tester un nouveau programme de formation DIAMANT Voir si ce programme fait sens. Si un jour ok pourrait le proposer au grand public. Parcque oui 50.000€ ça fait cher mais enfin de compte esce vraiment cher en face des écoles de commerce des vos enfants ? Es-ce vraiment cher pour changer votre vie ? Es-ce vraiment cher pour pouvoir atteindre votre objectif ? Je crois pas En tout cas moi j’aurais été prêt à payer ça. Pas vous ?", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/19_Slide-18_Pourquoi-cet-evenement.jpg", "fileHd": "slides/19_Slide-18_Pourquoi-cet-evenement.png", "dlNameHd": "19_Event7-Slide18_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 20, "posStr": "20", "figmaLabel": "Slide 19", "title": "Prêts pour le tirage au sort ?", "kind": "designed", "note": "Est-ce que vous êtes prêt pour le tirage au sort ? Let's go !", "resLabel": "3840 × 2160 (4K)", "thumb": "thumbs/20_Slide-19_Pret-tirage-au-sort.jpg", "fileHd": "slides/20_Slide-19_Pret-tirage-au-sort.png", "dlNameHd": "20_Event7-Slide19_4K.png", "sizeHd": "1,0 Mo", "fileFigma": "slides-figma/Slide-19_Pret-tirage-au-sort.png", "dlNameFigma": "Event7-Slide19-2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 21, "posStr": "21", "figmaLabel": "Slide 20", "title": "Transition tirage", "kind": "original", "note": "", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/21_Slide-20_Transition.jpg", "fileHd": "slides/21_Slide-20_Transition.png", "dlNameHd": "21_Event7-Slide20_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 22, "posStr": "22", "figmaLabel": "Slide 21", "title": "Bourse partielle (WhatsApp)", "kind": "original", "note": "Encore bravo à  ! Pour tous les autres : il n'y avait qu'une seule place gratuite en 1-to-1 avec moi. Mais en lisant vos candidatures cette semaine, on a vu énormément de profils ultra-sérieux qui veulent vraiment franchir un cap en 2027. Comme on lance notre nouveau format de mentorat sur 90 jours en janvier, mon équipe a sélectionné les dossiers éligibles pour leur offrir une bourse partielle. Ils vous écrivent en privé sur WhatsApp dès ce soir et demain matin pour vous dire si votre dossier est retenu et vous expliquer comment ça marche. Gardez donc un œil sur votre WhatsApp ! Si vous le recevez, je vous invite fortement à décrocher pour être sûr de regarder l'opportunité qu'on vous offre. Attention, il y aura uniquement 100 places pour ces débuts d'année. Verifer votre whatsapp meme pillier que moi", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/22_Slide-21_Bourse-WhatsApp.jpg", "fileHd": "slides/22_Slide-21_Bourse-WhatsApp.png", "dlNameHd": "22_Event7-Slide21_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 23, "posStr": "23", "figmaLabel": "Slide 22", "title": "Coaching groupé", "kind": "original", "note": "Ceux qui seront appelés, vous débloquerez exactement le même programme que ce que je vous ai présenté, avec du coaching groupé et forcément par moi, qui vous accompagne. Sinon, c'est pas possible, mais des traders rentables qui ont fait leur preuve, gagné des centaines de milliers d'euros devant vous", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/23_Slide-22_Coaching-groupe.jpg", "fileHd": "slides/23_Slide-22_Coaching-groupe.png", "dlNameHd": "23_Event7-Slide22_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 24, "posStr": "24", "figmaLabel": "Slide 23", "title": "Le potentiel du trading", "kind": "original", "note": "Peu importe si vous êtes appelé ou pas, n'oubliez pas que le trading a le potentiel de changer votre vie, comme il a changé la mienne. Mais attention, je ne suis pas l'approuvant du rêve. Ça n'est pas facile : vous n'allez pas devenir millionnaire, mais avec un bon fil, une bonne méthode, vous pouvez réussir.", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/24_Slide-23_Potentiel-trading.jpg", "fileHd": "slides/24_Slide-23_Potentiel-trading.png", "dlNameHd": "24_Event7-Slide23_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 25, "posStr": "25", "figmaLabel": "Slide 24", "title": "À très bientôt", "kind": "original", "note": "À très bientôt. !", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/25_Slide-24_A-tres-bientot.jpg", "fileHd": "slides/25_Slide-24_A-tres-bientot.png", "dlNameHd": "25_Event7-Slide24_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 26, "posStr": "26", "figmaLabel": "Slide 25", "title": "Clôture 1", "kind": "original", "note": "", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/26_Slide-25_Cloture-1.jpg", "fileHd": "slides/26_Slide-25_Cloture-1.png", "dlNameHd": "26_Event7-Slide25_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}, {"pos": 27, "posStr": "27", "figmaLabel": "Slide 26", "title": "Clôture 2", "kind": "original", "note": "", "resLabel": "2065 × 1162 (Origine)", "thumb": "thumbs/27_Slide-26_Cloture-2.jpg", "fileHd": "slides/27_Slide-26_Cloture-2.png", "dlNameHd": "27_Event7-Slide26_Origine.png", "sizeHd": "0,6 Mo", "fileFigma": null, "dlNameFigma": null, "sizeFigma": null}];
+    const SLIDES = [{"pos": 1, "posStr": "01", "figmaLabel": "Slide 5A", "title": "Mon parcours (2021–2023)", "note": "Voici mon parcours : de mes débuts sur les chantiers en 2021 à ma rentabilité sans indicateur en 2022, puis Top 2 VantageFX (+586,72 %) et la naissance de la KTA en 2023.", "thumb": "thumbs/01_slide-05a-parcours-2021-2023.jpg", "file4k": "slides-4k/01_slide-05a-parcours-2021-2023.png", "dlName4k": "01_Event7-Slide5A_4K.png", "size4k": "2,5 Mo", "fileFigma": "slides-figma/01_slide-05a-parcours-2021-2023.png", "dlNameFigma": "01_Event7-Slide5A_2065x1162.png", "sizeFigma": "1,1 Mo"}, {"pos": 2, "posStr": "02", "figmaLabel": "Slide 5B", "title": "Mon parcours (2024–2026)", "note": "De Forex Expo Dubaï en 2024 (~1 M$ KTA) au certificat FTMO en 2025 (2,2 M$ KTA), jusqu’au Top 1 mondial Bitget en 2026 (+127 151 $ en 30j).", "thumb": "thumbs/02_slide-05b-parcours-2024-2026.jpg", "file4k": "slides-4k/02_slide-05b-parcours-2024-2026.png", "dlName4k": "02_Event7-Slide5B_4K.png", "size4k": "1,5 Mo", "fileFigma": "slides-figma/02_slide-05b-parcours-2024-2026.png", "dlNameFigma": "02_Event7-Slide5B_2065x1162.png", "sizeFigma": "0,8 Mo"}, {"pos": 3, "posStr": "03", "figmaLabel": "Slide 6", "title": "Les trois piliers", "note": "Maintenant que vous avez compris pourquoi je suis légitime à en parler, voici les trois piliers mis en place dans le mentorat : suivi sur-mesure, méthode express & indicateurs, et 3 lives par jour.", "thumb": "thumbs/03_slide-06-trois-piliers.jpg", "file4k": "slides-4k/03_slide-06-trois-piliers.png", "dlName4k": "03_Event7-Slide6_4K.png", "size4k": "1,6 Mo", "fileFigma": "slides-figma/03_slide-06-trois-piliers.png", "dlNameFigma": "03_Event7-Slide6_2065x1162.png", "sizeFigma": "0,9 Mo"}, {"pos": 4, "posStr": "04", "figmaLabel": "Slide 7", "title": "Revue hebdo sur-mesure", "note": "1 appel par semaine avec Kasper : tu peux m'expliquer toutes tes problématiques et on les résout en direct, en face à face.", "thumb": "thumbs/04_slide-07-revue-hebdo.jpg", "file4k": "slides-4k/04_slide-07-revue-hebdo.png", "dlName4k": "04_Event7-Slide7_4K.png", "size4k": "2,0 Mo", "fileFigma": "slides-figma/04_slide-07-revue-hebdo.png", "dlNameFigma": "04_Event7-Slide7_2065x1162.png", "sizeFigma": "1,0 Mo"}, {"pos": 5, "posStr": "05", "figmaLabel": "Slide 8", "title": "Ton plan sur-mesure", "note": "On analyse tes trades, on trouve ce qui te bloque et on le corrige avec toi contrairement à 90 % des traders qui ne savent pas où ils vont.", "thumb": "thumbs/05_slide-08-plan-sur-mesure.jpg", "file4k": "slides-4k/05_slide-08-plan-sur-mesure.png", "dlName4k": "05_Event7-Slide8_4K.png", "size4k": "0,9 Mo", "fileFigma": "slides-figma/05_slide-08-plan-sur-mesure.png", "dlNameFigma": "05_Event7-Slide8_2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 6, "posStr": "06", "figmaLabel": "Slide 9", "title": "Méthode express (KTA)", "note": "Pas de perte de temps à chercher sur tout YouTube : tout est réuni dans la formation KTA pour apprendre la stratégie Golden Block étape par étape en 27 jours.", "thumb": "thumbs/06_slide-09-methode-express.jpg", "file4k": "slides-4k/06_slide-09-methode-express.png", "dlName4k": "06_Event7-Slide9_4K.png", "size4k": "1,3 Mo", "fileFigma": "slides-figma/06_slide-09-methode-express.png", "dlNameFigma": "06_Event7-Slide9_2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 7, "posStr": "07", "figmaLabel": "Slide 10", "title": "Mes propres indicateurs", "note": "Des outils privés, ceux que j’utilise en direct : AsianSession Kasper, KTA Momentum Market et OB 5 étoiles V2.", "thumb": "thumbs/07_slide-10-indicateurs.jpg", "file4k": "slides-4k/07_slide-10-indicateurs.png", "dlName4k": "07_Event7-Slide10_4K.png", "size4k": "1,7 Mo", "fileFigma": "slides-figma/07_slide-10-indicateurs.png", "dlNameFigma": "07_Event7-Slide10_2065x1162.png", "sizeFigma": "0,9 Mo"}, {"pos": 8, "posStr": "08", "figmaLabel": "Slide 11", "title": "Programme de live (3/jour)", "note": "3 lives par jour sur lesquels tu vois, en toute transparence, un éducateur prendre des trades en direct devant toi : Mael (9h–10h), Kasper (15h–17h), Cyril (19h) et Mathieu (1h–3h).", "thumb": "thumbs/08_slide-11-programme-live.jpg", "file4k": "slides-4k/08_slide-11-programme-live.png", "dlName4k": "08_Event7-Slide11_4K.png", "size4k": "1,5 Mo", "fileFigma": "slides-figma/08_slide-11-programme-live.png", "dlNameFigma": "08_Event7-Slide11_2065x1162.png", "sizeFigma": "0,7 Mo"}, {"pos": 9, "posStr": "09", "figmaLabel": "Slide 12", "title": "Mon WhatsApp perso", "note": "Une question ? Tu m'écris directement sur mon WhatsApp perso pour que je te réponde et corrige ta position.", "thumb": "thumbs/09_slide-12-whatsapp-perso.jpg", "file4k": "slides-4k/09_slide-12-whatsapp-perso.png", "dlName4k": "09_Event7-Slide12_4K.png", "size4k": "0,7 Mo", "fileFigma": "slides-figma/09_slide-12-whatsapp-perso.png", "dlNameFigma": "09_Event7-Slide12_2065x1162.png", "sizeFigma": "0,5 Mo"}, {"pos": 10, "posStr": "10", "figmaLabel": "Slide 13", "title": "24h à Dubaï (Anne-Sophie)", "note": "24h avec moi à Dubaï : vol et hôtel payés, immersion complète dans nos bureaux, comme Anne-Sophie qui après avoir fait 10 000 € a été invitée à Dubaï et logée.", "thumb": "thumbs/10_slide-13-immersion-dubai.jpg", "file4k": "slides-4k/10_slide-13-immersion-dubai.png", "dlName4k": "10_Event7-Slide13_4K.png", "size4k": "5,0 Mo", "fileFigma": "slides-figma/10_slide-13-immersion-dubai.png", "dlNameFigma": "10_Event7-Slide13_2065x1162.png", "sizeFigma": "2,1 Mo"}, {"pos": 11, "posStr": "11", "figmaLabel": "Slide 14", "title": "Atteindre ton objectif", "note": "Complément de revenu, plus de liberté, sécuriser ta retraite. Nous avons déjà accompagné plusieurs centaines de traders vers leurs résultats.", "thumb": "thumbs/11_slide-14-objectif.jpg", "file4k": "slides-4k/11_slide-14-objectif.png", "dlName4k": "11_Event7-Slide14_4K.png", "size4k": "1,5 Mo", "fileFigma": "slides-figma/11_slide-14-objectif.png", "dlNameFigma": "11_Event7-Slide14_2065x1162.png", "sizeFigma": "0,7 Mo"}, {"pos": 12, "posStr": "12", "figmaLabel": "Slide 15", "title": "Témoignage · Antony", "note": "Lui, c'est Antony. Il n'avait jamais vu un graphique de sa vie. Il commence en août, rejoint le mentorat en octobre. Son plus beau trade : 300 à 400 €.", "thumb": "thumbs/12_slide-15-temoignage-antony.jpg", "file4k": "slides-4k/12_slide-15-temoignage-antony.png", "dlName4k": "12_Event7-Slide15_4K.png", "size4k": "2,1 Mo", "fileFigma": "slides-figma/12_slide-15-temoignage-antony.png", "dlNameFigma": "12_Event7-Slide15_2065x1162.png", "sizeFigma": "1,0 Mo"}, {"pos": 13, "posStr": "13", "figmaLabel": "Slide 16", "title": "Témoignage · Romain", "note": "Lui, c'est Romain, cheminot et père de famille. Il avait commencé seul sans formation. 5 mois après avoir rejoint la KTA, il est rentable : 1 200 € sur un trade, 2 500 € sur sa meilleure semaine.", "thumb": "thumbs/13_slide-16-temoignage-romain.jpg", "file4k": "slides-4k/13_slide-16-temoignage-romain.png", "dlName4k": "13_Event7-Slide16_4K.png", "size4k": "2,7 Mo", "fileFigma": "slides-figma/13_slide-16-temoignage-romain.png", "dlNameFigma": "13_Event7-Slide16_2065x1162.png", "sizeFigma": "1,3 Mo"}, {"pos": 14, "posStr": "14", "figmaLabel": "Slide 17", "title": "Témoignage · Priscilla", "note": "Et elle, c'est Priscilla. Partie de zéro en septembre. Son plus beau trade : 10 000 €.", "thumb": "thumbs/14_slide-17-temoignage-priscilla.jpg", "file4k": "slides-4k/14_slide-17-temoignage-priscilla.png", "dlName4k": "14_Event7-Slide17_4K.png", "size4k": "2,8 Mo", "fileFigma": "slides-figma/14_slide-17-temoignage-priscilla.png", "dlNameFigma": "14_Event7-Slide17_2065x1162.png", "sizeFigma": "1,3 Mo"}, {"pos": 15, "posStr": "15", "figmaLabel": "Slide 19", "title": "Prêts pour le tirage au sort ?", "note": "Est-ce que vous êtes prêts pour le tirage au sort ? Mettez-moi des flammes dans le chat si vous êtes prêts !", "thumb": "thumbs/15_slide-19-pret-tirage.jpg", "file4k": "slides-4k/15_slide-19-pret-tirage.png", "dlName4k": "15_Event7-Slide19_4K.png", "size4k": "1,0 Mo", "fileFigma": "slides-figma/15_slide-19-pret-tirage.png", "dlNameFigma": "15_Event7-Slide19_2065x1162.png", "sizeFigma": "0,6 Mo"}];
     const DL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
 
     const filmstrip = document.getElementById('filmstrip');
     const deckGrid = document.getElementById('deckGrid');
     const stageImg = document.getElementById('stageImg');
     const stagePos = document.getElementById('stagePos');
-    const stageKind = document.getElementById('stageKind');
+    const stageRefPill = document.getElementById('stageRefPill');
     const stageTitle = document.getElementById('stageTitle');
-    const stageRef = document.getElementById('stageRef');
     const stageNote = document.getElementById('stageNote');
-    const stageDlHd = document.getElementById('stageDlHd');
-    const stageDlHdLabel = document.getElementById('stageDlHdLabel');
+    const stageDl4k = document.getElementById('stageDl4k');
+    const stageDl4kLabel = document.getElementById('stageDl4kLabel');
     const stageDlFigma = document.getElementById('stageDlFigma');
 
     const lightbox = document.getElementById('lightbox');
@@ -820,12 +745,12 @@
     const lbTitle = document.getElementById('lbTitle');
     const lbSub = document.getElementById('lbSub');
     const lbDl = document.getElementById('lbDl');
+    const lbDlFigma = document.getElementById('lbDlFigma');
 
     let currentIdx = 0;
 
-    // Build filmstrip (01..27)
     filmstrip.innerHTML = SLIDES.map((s, i) => `
-      <button class="film-item ${s.kind === 'designed' ? 'is-designed' : ''} ${i === 0 ? 'active' : ''}"
+      <button class="film-item ${i === 0 ? 'active' : ''}"
               type="button" data-idx="${i}" role="option" aria-selected="${i === 0}">
         <div class="film-thumb">
           <img src="${s.thumb}" alt="${s.posStr} — ${s.title}" />
@@ -837,21 +762,17 @@
       </button>
     `).join('');
 
-    // Build clean chronological grid
     deckGrid.innerHTML = SLIDES.map((s, i) => `
-      <article class="slide-tile" data-kind="${s.kind}" data-idx="${i}">
+      <article class="slide-tile" data-idx="${i}">
         <button class="tile-preview" type="button" data-open="${i}" aria-label="Afficher ${s.posStr} — ${s.title}">
           <img src="${s.thumb}" alt="${s.posStr} — ${s.title}" />
         </button>
         <div class="tile-caption">
           <div class="tile-text">
             <h3 class="tile-title">${s.posStr} — ${s.title}</h3>
-            <span class="tile-sub">
-              <span class="tile-dot ${s.kind === 'designed' ? 'designed' : ''}"></span>
-              ${s.figmaLabel} — ${s.kind === 'designed' ? 'Créée (4K)' : 'Conservée'}
-            </span>
+            <span class="tile-sub">${s.figmaLabel} — 4K &amp; Figma</span>
           </div>
-          <a class="tile-dl" href="${s.fileHd}" download="${s.dlNameHd}" title="Télécharger ${s.dlNameHd}">
+          <a class="tile-dl" href="${s.file4k}" download="${s.dlName4k}" title="Télécharger ${s.dlName4k}">
             ${DL_SVG} PNG
           </a>
         </div>
@@ -862,29 +783,20 @@
       currentIdx = (idx + SLIDES.length) % SLIDES.length;
       const s = SLIDES[currentIdx];
 
-      stageImg.src = s.fileFigma || s.fileHd;
+      stageImg.src = s.fileFigma;
       stageImg.alt = `${s.posStr} — ${s.title}`;
       stagePos.textContent = `Slide ${s.posStr} sur ${SLIDES.length}`;
-      stageKind.textContent = s.kind === 'designed' ? 'Nouvelle slide' : 'Slide conservée';
-      stageKind.className = 'status-pill' + (s.kind === 'designed' ? ' designed' : '');
+      stageRefPill.textContent = `Référence Figma : ${s.figmaLabel}`;
       stageTitle.textContent = s.title;
-      stageRef.textContent = `Référence : ${s.figmaLabel} — ${s.resLabel}`;
       stageNote.textContent = s.note || 'Aucune note enregistrée pour cette slide.';
 
-      stageDlHd.href = s.fileHd;
-      stageDlHd.download = s.dlNameHd;
-      stageDlHdLabel.textContent = s.kind === 'designed'
-        ? `Télécharger 4K (${s.sizeHd})`
-        : `Télécharger PNG (${s.sizeHd})`;
+      stageDl4k.href = s.file4k;
+      stageDl4k.download = s.dlName4k;
+      stageDl4kLabel.textContent = `Télécharger 4K (${s.size4k})`;
 
-      if (s.fileFigma) {
-        stageDlFigma.style.display = 'inline-flex';
-        stageDlFigma.href = s.fileFigma;
-        stageDlFigma.download = s.dlNameFigma;
-        stageDlFigma.textContent = `Format Figma (${s.sizeFigma})`;
-      } else {
-        stageDlFigma.style.display = 'none';
-      }
+      stageDlFigma.href = s.fileFigma;
+      stageDlFigma.download = s.dlNameFigma;
+      stageDlFigma.textContent = `Format Figma (${s.sizeFigma})`;
 
       filmstrip.querySelectorAll('.film-item').forEach((btn, i) => {
         const on = i === currentIdx;
@@ -899,12 +811,14 @@
     function openLightbox(idx) {
       setActive(idx, false);
       const s = SLIDES[currentIdx];
-      lbImg.src = s.fileHd;
+      lbImg.src = s.file4k;
       lbImg.alt = `${s.posStr} — ${s.title}`;
       lbTitle.textContent = `${s.posStr} — ${s.title}`;
-      lbSub.textContent = `${s.figmaLabel} — ${s.resLabel}`;
-      lbDl.href = s.fileHd;
-      lbDl.download = s.dlNameHd;
+      lbSub.textContent = `Référence Figma : ${s.figmaLabel} — 3840 × 2160 (4K)`;
+      lbDl.href = s.file4k;
+      lbDl.download = s.dlName4k;
+      lbDlFigma.href = s.fileFigma;
+      lbDlFigma.download = s.dlNameFigma;
       lightbox.classList.add('open');
     }
 
@@ -919,9 +833,7 @@
 
     deckGrid.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-open]');
-      if (btn) {
-        openLightbox(Number(btn.dataset.open));
-      }
+      if (btn) openLightbox(Number(btn.dataset.open));
     });
 
     document.getElementById('stagePrev').addEventListener('click', () => setActive(currentIdx - 1));
@@ -934,17 +846,6 @@
     document.getElementById('lbClose').addEventListener('click', closeLightbox);
     document.getElementById('lbBackdrop').addEventListener('click', (e) => {
       if (e.target.id === 'lbBackdrop') closeLightbox();
-    });
-
-    document.querySelectorAll('.tab-btn').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((t) => t.classList.remove('active'));
-        tab.classList.add('active');
-        const f = tab.dataset.filter;
-        deckGrid.querySelectorAll('.slide-tile').forEach((tile) => {
-          tile.hidden = f !== 'all' && tile.dataset.kind !== f;
-        });
-      });
     });
 
     document.addEventListener('keydown', (e) => {
@@ -960,8 +861,7 @@
       }
     });
 
-    // Open the Stage preview on the first newly created slide (05 / Slide 5A) while keeping 01..27 ordered from 01
-    setActive(4, false);
+    setActive(0, false);
   </script>
 </body>
 </html>
