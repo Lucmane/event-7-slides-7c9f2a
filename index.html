@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Event 7 — 15 slides</title>
+  <title>Event 7 — Version finale (15 slides)</title>
   <style>
     @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400; font-display: swap; src: url('fonts/plus-jakarta-sans-400-normal.ttf') format('truetype'); }
     @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 500; font-display: swap; src: url('fonts/plus-jakarta-sans-500-normal.ttf') format('truetype'); }
@@ -35,13 +35,8 @@
       overflow-x: hidden;
     }
 
-    button, a {
-      font-family: inherit;
-      color: inherit;
-      text-decoration: none;
-    }
+    button, a { font-family: inherit; color: inherit; text-decoration: none; }
 
-    /* Top Header Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -62,78 +57,24 @@
       flex-wrap: wrap;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
+    .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+    .brand span { font-size: 13px; font-weight: 500; color: var(--muted); }
 
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand h1 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .brand span {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    /* Neutral Dual-Version Switcher */
-    .ver-switch {
+    .final-pill {
       display: inline-flex;
-      background: var(--paper-alt);
-      border: 1px solid var(--rule);
-      border-radius: 8px;
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .ver-btn {
-      height: 30px;
-      padding: 0 13px;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--ink-2);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
-    }
-
-    .ver-btn:hover {
-      color: var(--ink);
-    }
-
-    .ver-btn.active {
-      background: var(--white);
-      color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    .ver-btn:focus-visible {
-      outline: 2px solid var(--crimson);
-      outline-offset: 1px;
-    }
-
-    .pack-actions {
-      display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
     }
+
+    .pack-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex;
@@ -153,40 +94,13 @@
       transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
-    .btn:hover {
-      background: var(--paper);
-      border-color: var(--ink);
-    }
+    .btn:hover { background: var(--paper); border-color: var(--ink); }
+    .btn:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+    .btn.primary { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .btn.primary:hover { background: var(--crimson); border-color: var(--crimson); }
+    .btn .sz { font-weight: 500; opacity: 0.72; font-size: 11.5px; }
+    .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
 
-    .btn:focus-visible {
-      outline: 2px solid var(--crimson);
-      outline-offset: 2px;
-    }
-
-    .btn.primary {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FFFFFF;
-    }
-
-    .btn.primary:hover {
-      background: var(--crimson);
-      border-color: var(--crimson);
-    }
-
-    .btn .sz {
-      font-weight: 500;
-      opacity: 0.72;
-      font-size: 11.5px;
-    }
-
-    .btn svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    /* Main Layout */
     main {
       max-width: 1380px;
       margin: 0 auto;
@@ -196,7 +110,6 @@
       gap: 44px;
     }
 
-    /* Interactive Stage Section */
     .stage-panel {
       background: var(--white);
       border: 1px solid var(--rule);
@@ -223,13 +136,7 @@
       border: 1px solid var(--rule);
     }
 
-    .stage-frame-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
-    }
+    .stage-frame-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
 
     .stage-nav-btn {
       position: absolute;
@@ -253,36 +160,14 @@
     .stage-nav-btn.next { right: 12px; }
     .stage-nav-btn svg { width: 18px; height: 18px; }
 
-    .stage-aside {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 4px 2px;
-    }
-
-    .stage-meta-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--rule);
-    }
-
+    .stage-aside { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 4px 2px; }
+    .stage-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
     .stage-pos { font-size: 13.5px; font-weight: 700; color: var(--ink); }
 
     .ref-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--paper);
-      color: var(--ink-2);
-      border: 1px solid var(--rule);
-      white-space: nowrap;
+      display: inline-flex; align-items: center; font-size: 12px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; background: var(--paper);
+      color: var(--ink-2); border: 1px solid var(--rule); white-space: nowrap;
     }
 
     .stage-heading { display: flex; flex-direction: column; gap: 4px; }
@@ -290,18 +175,10 @@
     .stage-ref { font-size: 13px; font-weight: 500; color: var(--muted); }
 
     .note-box {
-      flex: 1;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 8px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 175px;
-      overflow-y: auto;
+      flex: 1; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
+      max-height: 175px; overflow-y: auto;
     }
-
     .note-label { font-size: 12px; font-weight: 600; color: var(--muted); }
     .note-text { font-size: 13px; line-height: 1.55; color: var(--ink-2); }
 
@@ -309,77 +186,34 @@
     .stage-dl-row .btn { flex: 1 1 auto; height: 38px; font-size: 13px; }
     .btn-ghost-icon { width: 38px; height: 38px; flex: 0 0 38px; padding: 0; }
 
-    /* Filmstrip */
     .filmstrip-wrap { border-top: 1px solid var(--rule); padding-top: 14px; }
-    .filmstrip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 2px 6px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--rule-strong) transparent;
-    }
+    .filmstrip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }
 
-    .film-item {
-      flex: 0 0 112px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: 0;
-      cursor: pointer;
-      text-align: left;
-      padding: 0;
-    }
-
+    .film-item { flex: 0 0 112px; display: flex; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; text-align: left; padding: 0; }
     .film-thumb {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      border-radius: 5px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      outline: 1px solid var(--rule);
-      background: #0B0B0D;
+      position: relative; aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden;
+      border: 2px solid transparent; outline: 1px solid var(--rule); background: #0B0B0D;
       transition: outline-color 0.14s ease, border-color 0.14s ease;
     }
-
     .film-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .film-item.active .film-thumb { border-color: var(--crimson); outline-color: var(--crimson); }
     .film-label { font-size: 11.5px; font-weight: 600; color: var(--muted); display: flex; align-items: center; justify-content: space-between; }
     .film-item.active .film-label { color: var(--ink); }
 
-    /* Grid (3x5 = 15 slides) */
     .sheet-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 24px;
-      flex-wrap: wrap;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--rule); margin-bottom: 24px; flex-wrap: wrap;
     }
-
     .sheet-head h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
     .sheet-count { font-size: 13px; font-weight: 500; color: var(--muted); }
 
     .deck-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px; }
     .slide-tile { display: flex; flex-direction: column; gap: 10px; }
-
     .tile-preview {
-      position: relative;
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 7px;
-      overflow: hidden;
-      border: 1px solid var(--rule-strong);
-      background: #0B0B0D;
-      cursor: pointer;
-      padding: 0;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 7px; overflow: hidden; border: 1px solid var(--rule-strong);
+      background: #0B0B0D; cursor: pointer; padding: 0; transition: border-color 0.15s ease, transform 0.15s ease;
     }
-
     .tile-preview:hover { border-color: var(--ink); transform: translateY(-2px); }
     .tile-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -389,35 +223,17 @@
     .tile-sub { font-size: 12.5px; font-weight: 500; color: var(--muted); }
 
     .tile-dl {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 6px;
-      border: 1px solid var(--rule-strong);
-      background: var(--white);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px;
+      border-radius: 6px; border: 1px solid var(--rule-strong); background: var(--white);
+      font-size: 12px; font-weight: 600; color: var(--ink); flex-shrink: 0;
       transition: background 0.14s ease, border-color 0.14s ease;
     }
-
     .tile-dl:hover { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
     .tile-dl svg { width: 13px; height: 13px; }
 
-    /* Lightbox */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(16, 16, 18, 0.94);
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px 24px;
-      color: #FFFFFF;
+      position: fixed; inset: 0; z-index: 100; background: rgba(16, 16, 18, 0.94);
+      display: none; flex-direction: column; justify-content: space-between; padding: 20px 24px; color: #FFFFFF;
     }
     .lightbox.open { display: flex; }
     .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -453,9 +269,6 @@
     @media (max-width: 640px) {
       .topbar { position: static; }
       .topbar-inner { padding: 12px 16px; gap: 12px; }
-      .brand-group { width: 100%; justify-content: space-between; gap: 10px; }
-      .ver-switch { width: 100%; }
-      .ver-btn { flex: 1; height: 34px; }
       main { padding: 18px 16px 56px; gap: 32px; }
       .stage-panel { padding: 14px; }
       .deck-grid { grid-template-columns: 1fr; gap: 22px; }
@@ -468,30 +281,25 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-group">
-        <div class="brand">
-          <h1>Event 7</h1>
-          <span>15 slides</span>
-        </div>
-        <div class="ver-switch" role="tablist" aria-label="Choisir la version">
-          <button class="ver-btn" type="button" data-ver="v1" role="tab" aria-selected="false">Version 1</button>
-          <button class="ver-btn active" type="button" data-ver="v2" role="tab" aria-selected="true">Version 2</button>
-        </div>
+      <div class="brand">
+        <h1>Event 7</h1>
+        <span class="final-pill">Version finale</span>
+        <span>15 slides</span>
       </div>
 
       <div class="pack-actions">
-        <a class="btn primary" id="dlZip4k" href="downloads/Event-7_V2_15-slides-4K.zip" download="Event-7_V2_15-slides-4K.zip">
+        <a class="btn primary" href="downloads/Event-7_Final_15-slides-4K.zip" download="Event-7_Final_15-slides-4K.zip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          15 slides 4K (.zip) <span class="sz" id="szZip4k">(32,1 Mo)</span>
+          15 slides 4K (.zip) <span class="sz">(33,6 Mo)</span>
         </a>
-        <a class="btn" id="dlZipFigma" href="downloads/Event-7_V2_15-slides-Figma.zip" download="Event-7_V2_15-slides-Figma.zip">
-          Format Figma (.zip) <span class="sz" id="szZipFigma">(15,7 Mo)</span>
+        <a class="btn" href="downloads/Event-7_Final_15-slides-Figma.zip" download="Event-7_Final_15-slides-Figma.zip">
+          Format Figma (.zip) <span class="sz">(16,2 Mo)</span>
         </a>
-        <a class="btn" id="dlPdf" href="downloads/Event-7_V2_15-slides.pdf" download="Event-7_V2_15-slides.pdf">
-          PDF <span class="sz" id="szPdf">(20,7 Mo)</span>
+        <a class="btn" href="downloads/Event-7_Final_15-slides.pdf" download="Event-7_Final_15-slides.pdf">
+          PDF <span class="sz">(21,4 Mo)</span>
         </a>
-        <a class="btn" id="dlPptx" href="downloads/Event-7_V2_15-slides.pptx" download="Event-7_V2_15-slides.pptx">
-          PowerPoint <span class="sz" id="szPptx">(15,8 Mo)</span>
+        <a class="btn" href="downloads/Event-7_Final_15-slides-editable.pptx" download="Event-7_Final_15-slides-editable.pptx">
+          PPTX éditable <span class="sz">(28,6 Mo)</span>
         </a>
       </div>
     </div>
@@ -501,7 +309,7 @@
     <section class="stage-panel" aria-label="Visionneuse de présentation">
       <div class="stage-split">
         <div class="stage-frame-wrap">
-          <img id="stageImg" src="v2/slides-figma/01_slide-05a-parcours-2021-2023.png" alt="Slide 01 — Mon parcours (2021–2023)" />
+          <img id="stageImg" src="slides-figma/01_slide-05a-parcours-2021-2023.png" alt="Slide 01 — Mon parcours (2021–2023)" />
           <button class="stage-nav-btn prev" id="stagePrev" type="button" aria-label="Slide précédente">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
@@ -514,7 +322,7 @@
           <div>
             <div class="stage-meta-top">
               <span class="stage-pos" id="stagePos">Slide 01 sur 15</span>
-              <span class="ref-pill" id="stageRefPill">Version 2 · Slide 5A</span>
+              <span class="ref-pill" id="stageRefPill">Final · Slide 5A</span>
             </div>
             <div class="stage-heading" style="margin-top: 14px;">
               <h2 id="stageTitle">Mon parcours (2021–2023)</h2>
@@ -528,12 +336,12 @@
           </div>
 
           <div class="stage-dl-row">
-            <a class="btn primary" id="stageDl4k" href="v2/slides-4k/01_slide-05a-parcours-2021-2023.png" download="01_Event7-V2-Slide5A_4K.png">
+            <a class="btn primary" id="stageDl4k" href="slides-4k/01_slide-05a-parcours-2021-2023.png" download="01_Event7-Slide5A_4K.png">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span id="stageDl4kLabel">Télécharger 4K (2,5 Mo)</span>
+              <span id="stageDl4kLabel">Télécharger 4K (2,4 Mo)</span>
             </a>
-            <a class="btn" id="stageDlFigma" href="v2/slides-figma/01_slide-05a-parcours-2021-2023.png" download="01_Event7-V2-Slide5A_2065x1162.png">
-              Format Figma (1,2 Mo)
+            <a class="btn" id="stageDlFigma" href="slides-figma/01_slide-05a-parcours-2021-2023.png" download="01_Event7-Slide5A_2065x1162.png">
+              Format Figma (1,1 Mo)
             </a>
             <button class="btn btn-ghost-icon" id="stageZoom" type="button" aria-label="Afficher en plein écran" title="Plein écran">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
@@ -549,7 +357,7 @@
 
     <section aria-label="Planche complète des slides">
       <div class="sheet-head">
-        <h2 id="sheetTitle">Toutes les slides — Version 2</h2>
+        <h2>Toutes les slides — Version finale</h2>
         <span class="sheet-count">15 visuels (01 à 15)</span>
       </div>
       <div class="deck-grid" id="deckGrid"></div>
@@ -580,11 +388,8 @@
   </div>
 
   <script>
-    const VERSIONS = {"v1": {"label": "Version 1", "downloads": {"zip4k": {"href": "downloads/Event-7_V1_15-slides-4K.zip", "name": "Event-7_V1_15-slides-4K.zip", "size": "28,8 Mo"}, "zipFigma": {"href": "downloads/Event-7_V1_15-slides-Figma.zip", "name": "Event-7_V1_15-slides-Figma.zip", "size": "14,2 Mo"}, "pdf": {"href": "downloads/Event-7_V1_15-slides.pdf", "name": "Event-7_V1_15-slides.pdf", "size": "19,5 Mo"}, "pptx": {"href": "downloads/Event-7_V1_15-slides.pptx", "name": "Event-7_V1_15-slides.pptx", "size": "14,3 Mo"}}, "slides": [{"pos": 1, "posStr": "01", "figmaLabel": "Slide 5A", "title": "Mon parcours (2021–2023)", "note": "Voici mon parcours : de mes débuts sur les chantiers en 2021 à ma rentabilité sans indicateur en 2022, puis Top 2 VantageFX (+586,72 %) et la naissance de la KTA en 2023.", "thumb": "v1/thumbs/01_slide-05a-parcours-2021-2023.jpg", "file4k": "v1/slides-4k/01_slide-05a-parcours-2021-2023.png", "dlName4k": "01_Event7-V1-Slide5A_4K.png", "size4k": "2,5 Mo", "fileFigma": "v1/slides-figma/01_slide-05a-parcours-2021-2023.png", "dlNameFigma": "01_Event7-V1-Slide5A_2065x1162.png", "sizeFigma": "1,1 Mo"}, {"pos": 2, "posStr": "02", "figmaLabel": "Slide 5B", "title": "Mon parcours (2024–2026)", "note": "De Forex Expo Dubaï en 2024 (~1 M$ KTA) au certificat FTMO en 2025 (2,2 M$ KTA), jusqu’au Top 1 mondial Bitget en 2026 (+127 151 $ en 30j).", "thumb": "v1/thumbs/02_slide-05b-parcours-2024-2026.jpg", "file4k": "v1/slides-4k/02_slide-05b-parcours-2024-2026.png", "dlName4k": "02_Event7-V1-Slide5B_4K.png", "size4k": "1,5 Mo", "fileFigma": "v1/slides-figma/02_slide-05b-parcours-2024-2026.png", "dlNameFigma": "02_Event7-V1-Slide5B_2065x1162.png", "sizeFigma": "0,8 Mo"}, {"pos": 3, "posStr": "03", "figmaLabel": "Slide 6", "title": "Les trois piliers", "note": "Maintenant que vous avez compris pourquoi je suis légitime à en parler, voici les trois piliers mis en place dans le mentorat : suivi sur-mesure, méthode express & indicateurs, et 3 lives par jour.", "thumb": "v1/thumbs/03_slide-06-trois-piliers.jpg", "file4k": "v1/slides-4k/03_slide-06-trois-piliers.png", "dlName4k": "03_Event7-V1-Slide6_4K.png", "size4k": "1,6 Mo", "fileFigma": "v1/slides-figma/03_slide-06-trois-piliers.png", "dlNameFigma": "03_Event7-V1-Slide6_2065x1162.png", "sizeFigma": "0,9 Mo"}, {"pos": 4, "posStr": "04", "figmaLabel": "Slide 7", "title": "Revue hebdo sur-mesure", "note": "1 appel par semaine avec Kasper : tu peux m'expliquer toutes tes problématiques et on les résout en direct, en face à face.", "thumb": "v1/thumbs/04_slide-07-revue-hebdo.jpg", "file4k": "v1/slides-4k/04_slide-07-revue-hebdo.png", "dlName4k": "04_Event7-V1-Slide7_4K.png", "size4k": "2,0 Mo", "fileFigma": "v1/slides-figma/04_slide-07-revue-hebdo.png", "dlNameFigma": "04_Event7-V1-Slide7_2065x1162.png", "sizeFigma": "1,0 Mo"}, {"pos": 5, "posStr": "05", "figmaLabel": "Slide 8", "title": "Ton plan sur-mesure", "note": "On analyse tes trades, on trouve ce qui te bloque et on le corrige avec toi contrairement à 90 % des traders qui ne savent pas où ils vont.", "thumb": "v1/thumbs/05_slide-08-plan-sur-mesure.jpg", "file4k": "v1/slides-4k/05_slide-08-plan-sur-mesure.png", "dlName4k": "05_Event7-V1-Slide8_4K.png", "size4k": "0,9 Mo", "fileFigma": "v1/slides-figma/05_slide-08-plan-sur-mesure.png", "dlNameFigma": "05_Event7-V1-Slide8_2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 6, "posStr": "06", "figmaLabel": "Slide 9", "title": "Méthode express (KTA)", "note": "Pas de perte de temps à chercher sur tout YouTube : tout est réuni dans la formation KTA pour apprendre la stratégie Golden Block étape par étape en 27 jours.", "thumb": "v1/thumbs/06_slide-09-methode-express.jpg", "file4k": "v1/slides-4k/06_slide-09-methode-express.png", "dlName4k": "06_Event7-V1-Slide9_4K.png", "size4k": "1,3 Mo", "fileFigma": "v1/slides-figma/06_slide-09-methode-express.png", "dlNameFigma": "06_Event7-V1-Slide9_2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 7, "posStr": "07", "figmaLabel": "Slide 10", "title": "Mes propres indicateurs", "note": "Des outils privés, ceux que j’utilise en direct : AsianSession Kasper, KTA Momentum Market et OB 5 étoiles V2.", "thumb": "v1/thumbs/07_slide-10-indicateurs.jpg", "file4k": "v1/slides-4k/07_slide-10-indicateurs.png", "dlName4k": "07_Event7-V1-Slide10_4K.png", "size4k": "1,7 Mo", "fileFigma": "v1/slides-figma/07_slide-10-indicateurs.png", "dlNameFigma": "07_Event7-V1-Slide10_2065x1162.png", "sizeFigma": "0,9 Mo"}, {"pos": 8, "posStr": "08", "figmaLabel": "Slide 11", "title": "Programme de live (3/jour)", "note": "3 lives par jour sur lesquels tu vois, en toute transparence, un éducateur prendre des trades en direct devant toi : Mael (9h–10h), Kasper (15h–17h), Cyril (19h) et Mathieu (1h–3h).", "thumb": "v1/thumbs/08_slide-11-programme-live.jpg", "file4k": "v1/slides-4k/08_slide-11-programme-live.png", "dlName4k": "08_Event7-V1-Slide11_4K.png", "size4k": "1,5 Mo", "fileFigma": "v1/slides-figma/08_slide-11-programme-live.png", "dlNameFigma": "08_Event7-V1-Slide11_2065x1162.png", "sizeFigma": "0,7 Mo"}, {"pos": 9, "posStr": "09", "figmaLabel": "Slide 12", "title": "Mon WhatsApp perso", "note": "Une question ? Tu m'écris directement sur mon WhatsApp perso pour que je te réponde et corrige ta position.", "thumb": "v1/thumbs/09_slide-12-whatsapp-perso.jpg", "file4k": "v1/slides-4k/09_slide-12-whatsapp-perso.png", "dlName4k": "09_Event7-V1-Slide12_4K.png", "size4k": "0,7 Mo", "fileFigma": "v1/slides-figma/09_slide-12-whatsapp-perso.png", "dlNameFigma": "09_Event7-V1-Slide12_2065x1162.png", "sizeFigma": "0,5 Mo"}, {"pos": 10, "posStr": "10", "figmaLabel": "Slide 13", "title": "24h à Dubaï (Anne-Sophie)", "note": "24h avec moi à Dubaï : vol et hôtel payés, immersion complète dans nos bureaux, comme Anne-Sophie qui après avoir fait 10 000 € a été invitée à Dubaï et logée.", "thumb": "v1/thumbs/10_slide-13-immersion-dubai.jpg", "file4k": "v1/slides-4k/10_slide-13-immersion-dubai.png", "dlName4k": "10_Event7-V1-Slide13_4K.png", "size4k": "5,0 Mo", "fileFigma": "v1/slides-figma/10_slide-13-immersion-dubai.png", "dlNameFigma": "10_Event7-V1-Slide13_2065x1162.png", "sizeFigma": "2,1 Mo"}, {"pos": 11, "posStr": "11", "figmaLabel": "Slide 14", "title": "Atteindre ton objectif", "note": "Complément de revenu, plus de liberté, sécuriser ta retraite. Nous avons déjà accompagné plusieurs centaines de traders vers leurs résultats.", "thumb": "v1/thumbs/11_slide-14-objectif.jpg", "file4k": "v1/slides-4k/11_slide-14-objectif.png", "dlName4k": "11_Event7-V1-Slide14_4K.png", "size4k": "1,5 Mo", "fileFigma": "v1/slides-figma/11_slide-14-objectif.png", "dlNameFigma": "11_Event7-V1-Slide14_2065x1162.png", "sizeFigma": "0,7 Mo"}, {"pos": 12, "posStr": "12", "figmaLabel": "Slide 15", "title": "Témoignage · Antony", "note": "Lui, c'est Antony. Il n'avait jamais vu un graphique de sa vie. Il commence en août, rejoint le mentorat en octobre. Son plus beau trade : 300 à 400 €.", "thumb": "v1/thumbs/12_slide-15-temoignage-antony.jpg", "file4k": "v1/slides-4k/12_slide-15-temoignage-antony.png", "dlName4k": "12_Event7-V1-Slide15_4K.png", "size4k": "2,1 Mo", "fileFigma": "v1/slides-figma/12_slide-15-temoignage-antony.png", "dlNameFigma": "12_Event7-V1-Slide15_2065x1162.png", "sizeFigma": "1,0 Mo"}, {"pos": 13, "posStr": "13", "figmaLabel": "Slide 16", "title": "Témoignage · Romain", "note": "Lui, c'est Romain, cheminot et père de famille. Il avait commencé seul sans formation. 5 mois après avoir rejoint la KTA, il est rentable : 1 200 € sur un trade, 2 500 € sur sa meilleure semaine.", "thumb": "v1/thumbs/13_slide-16-temoignage-romain.jpg", "file4k": "v1/slides-4k/13_slide-16-temoignage-romain.png", "dlName4k": "13_Event7-V1-Slide16_4K.png", "size4k": "2,7 Mo", "fileFigma": "v1/slides-figma/13_slide-16-temoignage-romain.png", "dlNameFigma": "13_Event7-V1-Slide16_2065x1162.png", "sizeFigma": "1,3 Mo"}, {"pos": 14, "posStr": "14", "figmaLabel": "Slide 17", "title": "Témoignage · Priscilla", "note": "Et elle, c'est Priscilla. Partie de zéro en septembre. Son plus beau trade : 10 000 €.", "thumb": "v1/thumbs/14_slide-17-temoignage-priscilla.jpg", "file4k": "v1/slides-4k/14_slide-17-temoignage-priscilla.png", "dlName4k": "14_Event7-V1-Slide17_4K.png", "size4k": "2,8 Mo", "fileFigma": "v1/slides-figma/14_slide-17-temoignage-priscilla.png", "dlNameFigma": "14_Event7-V1-Slide17_2065x1162.png", "sizeFigma": "1,3 Mo"}, {"pos": 15, "posStr": "15", "figmaLabel": "Slide 19", "title": "Prêts pour le tirage au sort ?", "note": "Est-ce que vous êtes prêts pour le tirage au sort ? Mettez-moi des flammes dans le chat si vous êtes prêts !", "thumb": "v1/thumbs/15_slide-19-pret-tirage.jpg", "file4k": "v1/slides-4k/15_slide-19-pret-tirage.png", "dlName4k": "15_Event7-V1-Slide19_4K.png", "size4k": "1,0 Mo", "fileFigma": "v1/slides-figma/15_slide-19-pret-tirage.png", "dlNameFigma": "15_Event7-V1-Slide19_2065x1162.png", "sizeFigma": "0,6 Mo"}]}, "v2": {"label": "Version 2", "downloads": {"zip4k": {"href": "downloads/Event-7_V2_15-slides-4K.zip", "name": "Event-7_V2_15-slides-4K.zip", "size": "32,1 Mo"}, "zipFigma": {"href": "downloads/Event-7_V2_15-slides-Figma.zip", "name": "Event-7_V2_15-slides-Figma.zip", "size": "15,7 Mo"}, "pdf": {"href": "downloads/Event-7_V2_15-slides.pdf", "name": "Event-7_V2_15-slides.pdf", "size": "20,7 Mo"}, "pptx": {"href": "downloads/Event-7_V2_15-slides.pptx", "name": "Event-7_V2_15-slides.pptx", "size": "15,8 Mo"}}, "slides": [{"pos": 1, "posStr": "01", "figmaLabel": "Slide 5A", "title": "Mon parcours (2021–2023)", "note": "Voici mon parcours : de mes débuts sur les chantiers en 2021 à ma rentabilité sans indicateur en 2022, puis Top 2 VantageFX (+586,72 %) et la naissance de la KTA en 2023.", "thumb": "v2/thumbs/01_slide-05a-parcours-2021-2023.jpg", "file4k": "v2/slides-4k/01_slide-05a-parcours-2021-2023.png", "dlName4k": "01_Event7-V2-Slide5A_4K.png", "size4k": "2,5 Mo", "fileFigma": "v2/slides-figma/01_slide-05a-parcours-2021-2023.png", "dlNameFigma": "01_Event7-V2-Slide5A_2065x1162.png", "sizeFigma": "1,2 Mo"}, {"pos": 2, "posStr": "02", "figmaLabel": "Slide 5B", "title": "Mon parcours (2024–2026)", "note": "De Forex Expo Dubaï en 2024 (~1 M$ KTA) au certificat FTMO en 2025 (2,2 M$ KTA), jusqu’au Top 1 mondial Bitget en 2026 (+127 151 $ en 30j).", "thumb": "v2/thumbs/02_slide-05b-parcours-2024-2026.jpg", "file4k": "v2/slides-4k/02_slide-05b-parcours-2024-2026.png", "dlName4k": "02_Event7-V2-Slide5B_4K.png", "size4k": "1,7 Mo", "fileFigma": "v2/slides-figma/02_slide-05b-parcours-2024-2026.png", "dlNameFigma": "02_Event7-V2-Slide5B_2065x1162.png", "sizeFigma": "0,9 Mo"}, {"pos": 3, "posStr": "03", "figmaLabel": "Slide 6", "title": "Les trois piliers", "note": "Maintenant que vous avez compris pourquoi je suis légitime à en parler, voici les trois piliers mis en place dans le mentorat : suivi sur-mesure, méthode express & indicateurs, et 3 lives par jour.", "thumb": "v2/thumbs/03_slide-06-trois-piliers.jpg", "file4k": "v2/slides-4k/03_slide-06-trois-piliers.png", "dlName4k": "03_Event7-V2-Slide6_4K.png", "size4k": "1,9 Mo", "fileFigma": "v2/slides-figma/03_slide-06-trois-piliers.png", "dlNameFigma": "03_Event7-V2-Slide6_2065x1162.png", "sizeFigma": "1,0 Mo"}, {"pos": 4, "posStr": "04", "figmaLabel": "Slide 7", "title": "Revue hebdo sur-mesure", "note": "1 appel par semaine avec Kasper : tu peux m'expliquer toutes tes problématiques et on les résout en direct, en face à face.", "thumb": "v2/thumbs/04_slide-07-revue-hebdo.jpg", "file4k": "v2/slides-4k/04_slide-07-revue-hebdo.png", "dlName4k": "04_Event7-V2-Slide7_4K.png", "size4k": "1,4 Mo", "fileFigma": "v2/slides-figma/04_slide-07-revue-hebdo.png", "dlNameFigma": "04_Event7-V2-Slide7_2065x1162.png", "sizeFigma": "0,7 Mo"}, {"pos": 5, "posStr": "05", "figmaLabel": "Slide 8", "title": "Ton plan sur-mesure", "note": "On analyse tes trades, on trouve ce qui te bloque et on le corrige avec toi contrairement à 90 % des traders qui ne savent pas où ils vont.", "thumb": "v2/thumbs/05_slide-08-plan-sur-mesure.jpg", "file4k": "v2/slides-4k/05_slide-08-plan-sur-mesure.png", "dlName4k": "05_Event7-V2-Slide8_4K.png", "size4k": "1,1 Mo", "fileFigma": "v2/slides-figma/05_slide-08-plan-sur-mesure.png", "dlNameFigma": "05_Event7-V2-Slide8_2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 6, "posStr": "06", "figmaLabel": "Slide 9", "title": "Méthode express (KTA)", "note": "Pas de perte de temps à chercher sur tout YouTube : tout est réuni dans la formation KTA pour apprendre la stratégie Golden Block étape par étape en 27 jours.", "thumb": "v2/thumbs/06_slide-09-methode-express.jpg", "file4k": "v2/slides-4k/06_slide-09-methode-express.png", "dlName4k": "06_Event7-V2-Slide9_4K.png", "size4k": "1,3 Mo", "fileFigma": "v2/slides-figma/06_slide-09-methode-express.png", "dlNameFigma": "06_Event7-V2-Slide9_2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 7, "posStr": "07", "figmaLabel": "Slide 10", "title": "Mes propres indicateurs", "note": "Des outils privés, ceux que j’utilise en direct : AsianSession Kasper, KTA Momentum Market et OB 5 étoiles V2.", "thumb": "v2/thumbs/07_slide-10-indicateurs.jpg", "file4k": "v2/slides-4k/07_slide-10-indicateurs.png", "dlName4k": "07_Event7-V2-Slide10_4K.png", "size4k": "1,8 Mo", "fileFigma": "v2/slides-figma/07_slide-10-indicateurs.png", "dlNameFigma": "07_Event7-V2-Slide10_2065x1162.png", "sizeFigma": "0,9 Mo"}, {"pos": 8, "posStr": "08", "figmaLabel": "Slide 11", "title": "Programme de live (3/jour)", "note": "3 lives par jour sur lesquels tu vois, en toute transparence, un éducateur prendre des trades en direct devant toi : Mael (9h–10h), Kasper (15h–17h), Cyril (19h) et Mathieu (1h–3h).", "thumb": "v2/thumbs/08_slide-11-programme-live.jpg", "file4k": "v2/slides-4k/08_slide-11-programme-live.png", "dlName4k": "08_Event7-V2-Slide11_4K.png", "size4k": "1,6 Mo", "fileFigma": "v2/slides-figma/08_slide-11-programme-live.png", "dlNameFigma": "08_Event7-V2-Slide11_2065x1162.png", "sizeFigma": "0,8 Mo"}, {"pos": 9, "posStr": "09", "figmaLabel": "Slide 12", "title": "Mon WhatsApp perso", "note": "Une question ? Tu m'écris directement sur mon WhatsApp perso pour que je te réponde et corrige ta position.", "thumb": "v2/thumbs/09_slide-12-whatsapp-perso.jpg", "file4k": "v2/slides-4k/09_slide-12-whatsapp-perso.png", "dlName4k": "09_Event7-V2-Slide12_4K.png", "size4k": "0,9 Mo", "fileFigma": "v2/slides-figma/09_slide-12-whatsapp-perso.png", "dlNameFigma": "09_Event7-V2-Slide12_2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 10, "posStr": "10", "figmaLabel": "Slide 13", "title": "24h à Dubaï (Anne-Sophie)", "note": "24h avec moi à Dubaï : vol et hôtel payés, immersion complète dans nos bureaux, comme Anne-Sophie qui après avoir fait 10 000 € a été invitée à Dubaï et logée.", "thumb": "v2/thumbs/10_slide-13-immersion-dubai.jpg", "file4k": "v2/slides-4k/10_slide-13-immersion-dubai.png", "dlName4k": "10_Event7-V2-Slide13_4K.png", "size4k": "5,0 Mo", "fileFigma": "v2/slides-figma/10_slide-13-immersion-dubai.png", "dlNameFigma": "10_Event7-V2-Slide13_2065x1162.png", "sizeFigma": "2,1 Mo"}, {"pos": 11, "posStr": "11", "figmaLabel": "Slide 14", "title": "Atteindre ton objectif", "note": "Complément de revenu, plus de liberté, sécuriser ta retraite. Nous avons déjà accompagné plusieurs centaines de traders vers leurs résultats.", "thumb": "v2/thumbs/11_slide-14-objectif.jpg", "file4k": "v2/slides-4k/11_slide-14-objectif.png", "dlName4k": "11_Event7-V2-Slide14_4K.png", "size4k": "2,7 Mo", "fileFigma": "v2/slides-figma/11_slide-14-objectif.png", "dlNameFigma": "11_Event7-V2-Slide14_2065x1162.png", "sizeFigma": "1,3 Mo"}, {"pos": 12, "posStr": "12", "figmaLabel": "Slide 15", "title": "Témoignage · Antony", "note": "Lui, c'est Antony. Il n'avait jamais vu un graphique de sa vie. Il commence en août, rejoint le mentorat en octobre. Son plus beau trade : 300 à 400 €.", "thumb": "v2/thumbs/12_slide-15-temoignage-antony.jpg", "file4k": "v2/slides-4k/12_slide-15-temoignage-antony.png", "dlName4k": "12_Event7-V2-Slide15_4K.png", "size4k": "2,5 Mo", "fileFigma": "v2/slides-figma/12_slide-15-temoignage-antony.png", "dlNameFigma": "12_Event7-V2-Slide15_2065x1162.png", "sizeFigma": "1,2 Mo"}, {"pos": 13, "posStr": "13", "figmaLabel": "Slide 16", "title": "Témoignage · Romain", "note": "Lui, c'est Romain, cheminot et père de famille. Il avait commencé seul sans formation. 5 mois après avoir rejoint la KTA, il est rentable : 1 200 € sur un trade, 2 500 € sur sa meilleure semaine.", "thumb": "v2/thumbs/13_slide-16-temoignage-romain.jpg", "file4k": "v2/slides-4k/13_slide-16-temoignage-romain.png", "dlName4k": "13_Event7-V2-Slide16_4K.png", "size4k": "3,1 Mo", "fileFigma": "v2/slides-figma/13_slide-16-temoignage-romain.png", "dlNameFigma": "13_Event7-V2-Slide16_2065x1162.png", "sizeFigma": "1,5 Mo"}, {"pos": 14, "posStr": "14", "figmaLabel": "Slide 17", "title": "Témoignage · Priscilla", "note": "Et elle, c'est Priscilla. Partie de zéro en septembre. Son plus beau trade : 10 000 €.", "thumb": "v2/thumbs/14_slide-17-temoignage-priscilla.jpg", "file4k": "v2/slides-4k/14_slide-17-temoignage-priscilla.png", "dlName4k": "14_Event7-V2-Slide17_4K.png", "size4k": "3,2 Mo", "fileFigma": "v2/slides-figma/14_slide-17-temoignage-priscilla.png", "dlNameFigma": "14_Event7-V2-Slide17_2065x1162.png", "sizeFigma": "1,5 Mo"}, {"pos": 15, "posStr": "15", "figmaLabel": "Slide 19", "title": "Prêts pour le tirage au sort ?", "note": "Est-ce que vous êtes prêts pour le tirage au sort ? Mettez-moi des flammes dans le chat si vous êtes prêts !", "thumb": "v2/thumbs/15_slide-19-pret-tirage.jpg", "file4k": "v2/slides-4k/15_slide-19-pret-tirage.png", "dlName4k": "15_Event7-V2-Slide19_4K.png", "size4k": "1,5 Mo", "fileFigma": "v2/slides-figma/15_slide-19-pret-tirage.png", "dlNameFigma": "15_Event7-V2-Slide19_2065x1162.png", "sizeFigma": "0,8 Mo"}]}};
+    const SLIDES = [{"pos": 1, "posStr": "01", "figmaLabel": "Slide 5A", "title": "Mon parcours (2021–2023)", "note": "Voici mon parcours : de mes débuts sur les chantiers en 2021 à ma rentabilité sans indicateur en 2022, puis Top 2 VantageFX (+586,72 %) et la naissance de la KTA en 2023.", "thumb": "thumbs/01_slide-05a-parcours-2021-2023.jpg", "file4k": "slides-4k/01_slide-05a-parcours-2021-2023.png", "dlName4k": "01_Event7-Slide5A_4K.png", "size4k": "2,4 Mo", "fileFigma": "slides-figma/01_slide-05a-parcours-2021-2023.png", "dlNameFigma": "01_Event7-Slide5A_2065x1162.png", "sizeFigma": "1,1 Mo"}, {"pos": 2, "posStr": "02", "figmaLabel": "Slide 5B", "title": "Mon parcours (2024–2026)", "note": "De Forex Expo Dubaï en 2024 (~1 M$ KTA) au certificat FTMO en 2025 (2,2 M$ KTA), jusqu’au Top 1 mondial Bitget en 2026 (+127 151 $ en 30j).", "thumb": "thumbs/02_slide-05b-parcours-2024-2026.jpg", "file4k": "slides-4k/02_slide-05b-parcours-2024-2026.png", "dlName4k": "02_Event7-Slide5B_4K.png", "size4k": "1,6 Mo", "fileFigma": "slides-figma/02_slide-05b-parcours-2024-2026.png", "dlNameFigma": "02_Event7-Slide5B_2065x1162.png", "sizeFigma": "0,8 Mo"}, {"pos": 3, "posStr": "03", "figmaLabel": "Slide 6", "title": "Les trois piliers", "note": "Maintenant que vous avez compris pourquoi je suis légitime à en parler, voici les trois piliers mis en place dans le mentorat : 2 appels de coaching par semaine en petit groupe, méthode express & indicateurs, et 3 lives par jour.", "thumb": "thumbs/03_slide-06-trois-piliers.jpg", "file4k": "slides-4k/03_slide-06-trois-piliers.png", "dlName4k": "03_Event7-Slide6_4K.png", "size4k": "1,8 Mo", "fileFigma": "slides-figma/03_slide-06-trois-piliers.png", "dlNameFigma": "03_Event7-Slide6_2065x1162.png", "sizeFigma": "1,0 Mo"}, {"pos": 4, "posStr": "04", "figmaLabel": "Slide 7", "title": "Revue hebdo sur-mesure", "note": "2 appels par semaine avec un coach en petit groupe de 10 élèves : tu peux expliquer toutes tes problématiques et les résoudre en direct, en face à face.", "thumb": "thumbs/04_slide-07-revue-hebdo.jpg", "file4k": "slides-4k/04_slide-07-revue-hebdo.png", "dlName4k": "04_Event7-Slide7_4K.png", "size4k": "1,8 Mo", "fileFigma": "slides-figma/04_slide-07-revue-hebdo.png", "dlNameFigma": "04_Event7-Slide7_2065x1162.png", "sizeFigma": "0,9 Mo"}, {"pos": 5, "posStr": "05", "figmaLabel": "Slide 8", "title": "Ton plan sur-mesure", "note": "On analyse tes trades, on trouve ce qui te bloque et on le corrige avec toi contrairement à 90 % des traders qui ne savent pas où ils vont.", "thumb": "thumbs/05_slide-08-plan-sur-mesure.jpg", "file4k": "slides-4k/05_slide-08-plan-sur-mesure.png", "dlName4k": "05_Event7-Slide8_4K.png", "size4k": "0,9 Mo", "fileFigma": "slides-figma/05_slide-08-plan-sur-mesure.png", "dlNameFigma": "05_Event7-Slide8_2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 6, "posStr": "06", "figmaLabel": "Slide 9", "title": "Méthode express (KTA)", "note": "Pas de perte de temps à chercher sur tout YouTube : tout est réuni dans la formation KTA pour apprendre la stratégie Golden Block étape par étape en 27 jours.", "thumb": "thumbs/06_slide-09-methode-express.jpg", "file4k": "slides-4k/06_slide-09-methode-express.png", "dlName4k": "06_Event7-Slide9_4K.png", "size4k": "1,3 Mo", "fileFigma": "slides-figma/06_slide-09-methode-express.png", "dlNameFigma": "06_Event7-Slide9_2065x1162.png", "sizeFigma": "0,6 Mo"}, {"pos": 7, "posStr": "07", "figmaLabel": "Slide 10", "title": "Mes propres indicateurs", "note": "Des outils privés, ceux que j’utilise en direct : AsianSession Kasper, KTA Momentum Market et OB 5 étoiles V2.", "thumb": "thumbs/07_slide-10-indicateurs.jpg", "file4k": "slides-4k/07_slide-10-indicateurs.png", "dlName4k": "07_Event7-Slide10_4K.png", "size4k": "1,8 Mo", "fileFigma": "slides-figma/07_slide-10-indicateurs.png", "dlNameFigma": "07_Event7-Slide10_2065x1162.png", "sizeFigma": "0,9 Mo"}, {"pos": 8, "posStr": "08", "figmaLabel": "Slide 11", "title": "Programme de live (3/jour)", "note": "3 lives par jour sur lesquels tu vois, en toute transparence, un éducateur prendre des trades en direct devant toi : Mael (9h–10h), Kasper (15h–17h), Cyril (19h) et Mathieu (1h–3h).", "thumb": "thumbs/08_slide-11-programme-live.jpg", "file4k": "slides-4k/08_slide-11-programme-live.png", "dlName4k": "08_Event7-Slide11_4K.png", "size4k": "1,7 Mo", "fileFigma": "slides-figma/08_slide-11-programme-live.png", "dlNameFigma": "08_Event7-Slide11_2065x1162.png", "sizeFigma": "0,8 Mo"}, {"pos": 9, "posStr": "09", "figmaLabel": "Slide 12", "title": "Un coach qui est là pour toi", "note": "Une question sur un trade ou ta gestion du risque ? Un coach dédié te répond directement sur WhatsApp, par écrit ou en vocal, pour corriger ta position.", "thumb": "thumbs/09_slide-12-whatsapp-perso.jpg", "file4k": "slides-4k/09_slide-12-whatsapp-perso.png", "dlName4k": "09_Event7-Slide12_4K.png", "size4k": "2,1 Mo", "fileFigma": "slides-figma/09_slide-12-whatsapp-perso.png", "dlNameFigma": "09_Event7-Slide12_2065x1162.png", "sizeFigma": "1,1 Mo"}, {"pos": 10, "posStr": "10", "figmaLabel": "Slide 13", "title": "24h à Dubaï (Anne-Sophie)", "note": "24h avec moi à Dubaï : vol et hôtel payés, immersion complète dans nos bureaux, comme Anne-Sophie qui après avoir fait 10 000 € a été invitée à Dubaï et logée.", "thumb": "thumbs/10_slide-13-immersion-dubai.jpg", "file4k": "slides-4k/10_slide-13-immersion-dubai.png", "dlName4k": "10_Event7-Slide13_4K.png", "size4k": "5,0 Mo", "fileFigma": "slides-figma/10_slide-13-immersion-dubai.png", "dlNameFigma": "10_Event7-Slide13_2065x1162.png", "sizeFigma": "2,1 Mo"}, {"pos": 11, "posStr": "11", "figmaLabel": "Slide 14", "title": "Atteindre ton objectif", "note": "Complément de revenu, plus de liberté, sécuriser ta retraite. Nous avons déjà accompagné plusieurs centaines de traders vers leurs résultats.", "thumb": "thumbs/11_slide-14-objectif.jpg", "file4k": "slides-4k/11_slide-14-objectif.png", "dlName4k": "11_Event7-Slide14_4K.png", "size4k": "3,0 Mo", "fileFigma": "slides-figma/11_slide-14-objectif.png", "dlNameFigma": "11_Event7-Slide14_2065x1162.png", "sizeFigma": "1,4 Mo"}, {"pos": 12, "posStr": "12", "figmaLabel": "Slide 15", "title": "Témoignage · Antony", "note": "Lui, c'est Antony. Il n'avait jamais vu un graphique de sa vie. Il commence en août, rejoint le mentorat en octobre. Son plus beau trade : 300 à 400 €.", "thumb": "thumbs/12_slide-15-temoignage-antony.jpg", "file4k": "slides-4k/12_slide-15-temoignage-antony.png", "dlName4k": "12_Event7-Slide15_4K.png", "size4k": "2,6 Mo", "fileFigma": "slides-figma/12_slide-15-temoignage-antony.png", "dlNameFigma": "12_Event7-Slide15_2065x1162.png", "sizeFigma": "1,2 Mo"}, {"pos": 13, "posStr": "13", "figmaLabel": "Slide 16", "title": "Témoignage · Romain", "note": "Lui, c'est Romain, cheminot et père de famille. Il avait commencé seul sans formation. 5 mois après avoir rejoint la KTA, il est rentable : 1 200 € sur un trade, 2 500 € sur sa meilleure semaine.", "thumb": "thumbs/13_slide-16-temoignage-romain.jpg", "file4k": "slides-4k/13_slide-16-temoignage-romain.png", "dlName4k": "13_Event7-Slide16_4K.png", "size4k": "3,2 Mo", "fileFigma": "slides-figma/13_slide-16-temoignage-romain.png", "dlNameFigma": "13_Event7-Slide16_2065x1162.png", "sizeFigma": "1,5 Mo"}, {"pos": 14, "posStr": "14", "figmaLabel": "Slide 17", "title": "Témoignage · Priscilla", "note": "Et elle, c'est Priscilla. Partie de zéro en septembre. Son plus beau trade : 10 000 €.", "thumb": "thumbs/14_slide-17-temoignage-priscilla.jpg", "file4k": "slides-4k/14_slide-17-temoignage-priscilla.png", "dlName4k": "14_Event7-Slide17_4K.png", "size4k": "3,2 Mo", "fileFigma": "slides-figma/14_slide-17-temoignage-priscilla.png", "dlNameFigma": "14_Event7-Slide17_2065x1162.png", "sizeFigma": "1,5 Mo"}, {"pos": 15, "posStr": "15", "figmaLabel": "Slide 19", "title": "Prêts pour le tirage au sort ?", "note": "Est-ce que vous êtes prêts pour le tirage au sort ? Mettez-moi des flammes dans le chat si vous êtes prêts !", "thumb": "thumbs/15_slide-19-pret-tirage.jpg", "file4k": "slides-4k/15_slide-19-pret-tirage.png", "dlName4k": "15_Event7-Slide19_4K.png", "size4k": "1,3 Mo", "fileFigma": "slides-figma/15_slide-19-pret-tirage.png", "dlNameFigma": "15_Event7-Slide19_2065x1162.png", "sizeFigma": "0,7 Mo"}];
     const DL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
-
-    const params = new URLSearchParams(window.location.search);
-    let currentVer = params.get('v') === '1' ? 'v1' : 'v2';
     let currentIdx = 0;
 
     const filmstrip = document.getElementById('filmstrip');
@@ -597,16 +402,6 @@
     const stageDl4k = document.getElementById('stageDl4k');
     const stageDl4kLabel = document.getElementById('stageDl4kLabel');
     const stageDlFigma = document.getElementById('stageDlFigma');
-    const sheetTitle = document.getElementById('sheetTitle');
-
-    const dlZip4k = document.getElementById('dlZip4k');
-    const szZip4k = document.getElementById('szZip4k');
-    const dlZipFigma = document.getElementById('dlZipFigma');
-    const szZipFigma = document.getElementById('szZipFigma');
-    const dlPdf = document.getElementById('dlPdf');
-    const szPdf = document.getElementById('szPdf');
-    const dlPptx = document.getElementById('dlPptx');
-    const szPptx = document.getElementById('szPptx');
 
     const lightbox = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
@@ -615,81 +410,44 @@
     const lbDl = document.getElementById('lbDl');
     const lbDlFigma = document.getElementById('lbDlFigma');
 
-    function renderVersion(ver, keepLightbox = false) {
-      currentVer = VERSIONS[ver] ? ver : 'v2';
-      const V = VERSIONS[currentVer];
-      const SLIDES = V.slides;
+    filmstrip.innerHTML = SLIDES.map((s, i) => `
+      <button class="film-item ${i === 0 ? 'active' : ''}"
+              type="button" data-idx="${i}" role="option" aria-selected="${i === 0}">
+        <div class="film-thumb">
+          <img src="${s.thumb}" alt="${s.posStr} — ${s.title}" />
+        </div>
+        <div class="film-label">
+          <span>${s.posStr}</span>
+          <span>${s.figmaLabel}</span>
+        </div>
+      </button>
+    `).join('');
 
-      document.querySelectorAll('.ver-btn').forEach((btn) => {
-        const on = btn.dataset.ver === currentVer;
-        btn.classList.toggle('active', on);
-        btn.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-
-      dlZip4k.href = V.downloads.zip4k.href;
-      dlZip4k.download = V.downloads.zip4k.name;
-      szZip4k.textContent = `(${V.downloads.zip4k.size})`;
-
-      dlZipFigma.href = V.downloads.zipFigma.href;
-      dlZipFigma.download = V.downloads.zipFigma.name;
-      szZipFigma.textContent = `(${V.downloads.zipFigma.size})`;
-
-      dlPdf.href = V.downloads.pdf.href;
-      dlPdf.download = V.downloads.pdf.name;
-      szPdf.textContent = `(${V.downloads.pdf.size})`;
-
-      dlPptx.href = V.downloads.pptx.href;
-      dlPptx.download = V.downloads.pptx.name;
-      szPptx.textContent = `(${V.downloads.pptx.size})`;
-
-      sheetTitle.textContent = `Toutes les slides — ${V.label}`;
-
-      filmstrip.innerHTML = SLIDES.map((s, i) => `
-        <button class="film-item ${i === currentIdx ? 'active' : ''}"
-                type="button" data-idx="${i}" role="option" aria-selected="${i === currentIdx}">
-          <div class="film-thumb">
-            <img src="${s.thumb}" alt="${s.posStr} — ${s.title}" />
-          </div>
-          <div class="film-label">
-            <span>${s.posStr}</span>
-            <span>${s.figmaLabel}</span>
-          </div>
+    deckGrid.innerHTML = SLIDES.map((s, i) => `
+      <article class="slide-tile" data-idx="${i}">
+        <button class="tile-preview" type="button" data-open="${i}" aria-label="Afficher ${s.posStr} — ${s.title}">
+          <img src="${s.thumb}" alt="${s.posStr} — ${s.title}" />
         </button>
-      `).join('');
-
-      deckGrid.innerHTML = SLIDES.map((s, i) => `
-        <article class="slide-tile" data-idx="${i}">
-          <button class="tile-preview" type="button" data-open="${i}" aria-label="Afficher ${s.posStr} — ${s.title}">
-            <img src="${s.thumb}" alt="${s.posStr} — ${s.title}" />
-          </button>
-          <div class="tile-caption">
-            <div class="tile-text">
-              <h3 class="tile-title">${s.posStr} — ${s.title}</h3>
-              <span class="tile-sub">${s.figmaLabel} — 4K &amp; Figma</span>
-            </div>
-            <a class="tile-dl" href="${s.file4k}" download="${s.dlName4k}" title="Télécharger ${s.dlName4k}">
-              ${DL_SVG} PNG
-            </a>
+        <div class="tile-caption">
+          <div class="tile-text">
+            <h3 class="tile-title">${s.posStr} — ${s.title}</h3>
+            <span class="tile-sub">${s.figmaLabel} — 4K &amp; Figma</span>
           </div>
-        </article>
-      `).join('');
-
-      setActive(currentIdx, false);
-      if (keepLightbox && lightbox.classList.contains('open')) {
-        openLightbox(currentIdx);
-      }
-    }
+          <a class="tile-dl" href="${s.file4k}" download="${s.dlName4k}" title="Télécharger ${s.dlName4k}">
+            ${DL_SVG} PNG
+          </a>
+        </div>
+      </article>
+    `).join('');
 
     function setActive(idx, scrollStrip = true) {
-      const V = VERSIONS[currentVer];
-      const SLIDES = V.slides;
       currentIdx = (idx + SLIDES.length) % SLIDES.length;
       const s = SLIDES[currentIdx];
 
       stageImg.src = s.fileFigma;
       stageImg.alt = `${s.posStr} — ${s.title}`;
       stagePos.textContent = `Slide ${s.posStr} sur ${SLIDES.length}`;
-      stageRefPill.textContent = `${V.label} · ${s.figmaLabel}`;
+      stageRefPill.textContent = `Final · ${s.figmaLabel}`;
       stageTitle.textContent = s.title;
       stageNote.textContent = s.note || 'Aucune note enregistrée pour cette slide.';
 
@@ -713,11 +471,10 @@
 
     function openLightbox(idx) {
       setActive(idx, false);
-      const V = VERSIONS[currentVer];
-      const s = V.slides[currentIdx];
+      const s = SLIDES[currentIdx];
       lbImg.src = s.file4k;
       lbImg.alt = `${s.posStr} — ${s.title}`;
-      lbTitle.textContent = `${V.label} — ${s.posStr} — ${s.title}`;
+      lbTitle.textContent = `${s.posStr} — ${s.title}`;
       lbSub.textContent = `${s.figmaLabel} — 3840 × 2160 (4K)`;
       lbDl.href = s.file4k;
       lbDl.download = s.dlName4k;
@@ -727,17 +484,6 @@
     }
 
     function closeLightbox() { lightbox.classList.remove('open'); }
-
-    document.querySelectorAll('.ver-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextVer = btn.dataset.ver;
-        if (nextVer === currentVer) return;
-        const u = new URL(window.location.href);
-        u.searchParams.set('v', nextVer === 'v1' ? '1' : '2');
-        history.replaceState(null, '', u);
-        renderVersion(nextVer, true);
-      });
-    });
 
     filmstrip.addEventListener('click', (e) => {
       const btn = e.target.closest('.film-item');
@@ -773,8 +519,6 @@
         }
       }
     });
-
-    renderVersion(currentVer, false);
   </script>
 </body>
 </html>
